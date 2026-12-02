@@ -28,16 +28,16 @@ This repository is the dedicated QA entry point. Selected projects, executable t
 
 | Project | Scope | Evidence |
 |---|---|---|
-| [Python API Automation](./api-automation) | REST client, pytest, schemas, negative cases, pagination and retry boundaries | 62 tests; successful CI matrix on Python 3.10 and 3.12 |
+| [Python API Automation](./api-automation) | Public JSONPlaceholder REST contract, schema checks, local fault injection, retry boundaries | Deterministic suite runs offline; live public-API checks run separately and by opt-in |
 | [Booking API QA](./qa-cases/api-contract-negative) | Contract testing, validation, authorization, idempotency and state transitions | 31 tests; 100% statement coverage for the named `app.py` and `store.py` modules |
 | [Checkout Regression](./qa-cases/checkout-regression) | Cart, pricing, promotions, stock boundaries and checkout UI | 24 Playwright scenarios |
 | [FinTech QA Platform](./fintech-qa-platform) | Payment/Ledger integration, PostgreSQL, invariants, observability and recovery | Successful CI across quality, integration smoke and UI E2E jobs |
-| [DWH Data Quality & ETL Testing](./dwh-data-quality-testing) | Airflow DAG, PostgreSQL raw/staging/core/mart, Python/SQL DQ gates, retries and reconciliation | Dedicated PostgreSQL CI workflow; Airflow orchestration documented and runnable locally |
+| [DWH Data Quality & ETL Testing](./dwh-data-quality-testing) | Synthetic Raw → Staging → Core → Mart pipeline, source preflight, SQL gates and group-level reconciliation | Fast Python checks plus PostgreSQL CI scenarios for success and fail-closed defect detection |
 | [Playwright QA Lab](https://github.com/blvxx/E2E-Automation) | Browser regression, accessibility, persistence and manual test design | 11 E2E tests and 20 documented manual cases |
 
 ## Data platform and ETL testing
 
-[Open DWH Data Quality & ETL Testing Platform](./dwh-data-quality-testing) — layered warehouse, Airflow orchestration, pre-promotion DQ gate, idempotent replay and mart reconciliation. Cube REST API and dbt remain clearly marked as design-only extensions.
+[Open DWH Data Quality & ETL Testing Platform](./dwh-data-quality-testing) — layered warehouse, Airflow orchestration, pre-promotion DQ gate, idempotent replay and mart reconciliation. The test documentation explains which data-loss, duplication, conversion and aggregate risks each check addresses. Cube REST API and dbt remain clearly marked as design-only extensions.
 
 ## QA engineering documents
 
@@ -68,7 +68,7 @@ These are implemented portfolio sandboxes and commercial solution concepts, not 
 
 ## CI evidence
 
-- [API Automation — 62 tests](https://github.com/blvxx/qa-engineering-labs/actions/workflows/api-automation.yml)
+- [API Automation — deterministic checks and opt-in live API checks](https://github.com/blvxx/qa-engineering-labs/actions/workflows/api-automation.yml)
 - [Booking API — 31 tests](https://github.com/blvxx/qa-engineering-labs/actions/workflows/qa-booking-api.yml)
 - [Checkout Regression — 24 scenarios](https://github.com/blvxx/qa-engineering-labs/actions/workflows/qa-checkout-regression.yml)
 - [FinTech QA Platform](https://github.com/blvxx/qa-engineering-labs/actions/workflows/fintech-qa-platform.yml)
