@@ -95,7 +95,7 @@ def staging_quality_gate(batch_id):
             count = cur.fetchone()[0]
             cur.execute(
                 f"""SELECT COALESCE(string_agg(
-                    format('row %s invoice %s', source_row, COALESCE(invoice_id, '<blank>')),
+                    'row ' || source_row::text || ' invoice ' || COALESCE(invoice_id, '<blank>'),
                     ', ' ORDER BY source_row
                 ), '') FROM (
                     SELECT source_row, invoice_id FROM staging.invoices
