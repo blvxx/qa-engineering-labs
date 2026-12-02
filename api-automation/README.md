@@ -1,6 +1,6 @@
 # API Automation — Python, pytest, requests
 
-[![API Automation](https://github.com/blvxx/portfolio/actions/workflows/api-automation.yml/badge.svg)](https://github.com/blvxx/portfolio/actions/workflows/api-automation.yml)
+[![API Automation](https://github.com/blvxx/qa-engineering-labs/actions/workflows/api-automation.yml/badge.svg)](https://github.com/blvxx/qa-engineering-labs/actions/workflows/api-automation.yml)
 
 Portfolio project demonstrating REST API test automation: a reusable HTTP client, CRUD request coverage, strict JSON Schema checks, parametrized positive and negative scenarios, isolated unit tests, a Postman collection, static analysis, Allure labels, and GitHub Actions CI.
 
@@ -23,6 +23,8 @@ Portfolio project demonstrating REST API test automation: a reusable HTTP client
 ## Test design
 
 - API behavior tests call a public demo endpoint and require internet access.
+- The normal `pytest` command excludes the `live` marker, so deterministic checks remain usable when the public service or network is unavailable.
+- `tests/test_api_contract_local.py` sends requests to a loopback server with controlled success, 404, 503, wrong media type, malformed JSON and empty-body responses. It exercises the same response assertions used by live contract tests.
 - API-client unit tests use mocked `requests.Session` objects and do not require network access.
 - Positive, negative and CRUD scenarios are grouped with pytest markers.
 - Post and comment response payloads plus create-request bodies are validated against JSON Schema (Draft 2020-12).
@@ -32,6 +34,7 @@ Portfolio project demonstrating REST API test automation: a reusable HTTP client
 - Ruff checks the Python code for common errors and unused imports.
 - The Postman collection mirrors the main Posts API scenarios for manual execution.
 - Transport exceptions such as request timeouts are not swallowed by the client.
+- Live checks are opt-in locally and in CI; they verify JSONPlaceholder's current external behavior and are reported separately from deterministic results.
 - A deterministic local HTTP server verifies real adapter behavior for retryable reads and non-retryable writes without relying on an external API.
 - Injected `requests.Session` objects remain caller-owned; the client closes only sessions it creates.
 
@@ -46,6 +49,7 @@ Additional isolated tests in `tests/test_client_resilience.py` cover token handl
 ## Test documentation
 
 - [Test Plan](docs/test-plan.md) — scope, test types, environment, test data, risks, entry/exit criteria and coverage traceability.
+- [Test Cases](docs/test-cases.md) — deterministic and live checks with expected outcomes and risk rationale.
 
 ## Postman collection
 
@@ -93,7 +97,7 @@ pip install -r requirements-dev.txt
 Run static checks:
 
 ```bash
-ruff check api_client.py tests/
+ruff check api_client.py api_contract.py tests/
 ```
 
 Run the complete suite:
@@ -101,6 +105,26 @@ Run the complete suite:
 ```bash
 pytest -ra
 ```
+
+This command runs only deterministic tests. To call the external JSONPlaceholder service, run the live integration group separately:
+
+```bash
+pytest -m live -ra
+```
+
+In GitHub Actions, dispatch **API Automation** and set **Run external JSONPlaceholder checks** to `true`. The default push and pull request workflow never depends on JSONPlaceholder availability.
+
+## Test cases and risk coverage
+
+| Check | Example | Risk detected | Why it matters |
+|---|---|---|---|
+| HTTP status | Expected 200/201/404; reject unexpected 503 | Endpoint outage or changed error behavior | Callers need predictable success and failure handling |
+| JSON contract | Required post/comment fields and JSON types | Breaking response or request-contract change | Prevents downstream integrations from silently misreading data |
+| Empty/invalid response | Controlled empty body, malformed JSON and wrong media type | Truncated response or proxy/API content regression | Fails with a diagnostic at the response boundary |
+| Boundary / negative inputs | IDs 0, -1 and unknown resource IDs | Incorrect validation or not-found handling | Covers common caller mistakes and API edge behavior |
+| Timeout / network failure | Propagated timeout plus loopback retry fault | Hidden network errors or unsafe write replay | Makes retry policy observable without using production data |
+
+See [Test Plan](docs/test-plan.md) and [Test Cases](docs/test-cases.md) for traceable scenarios and expected behavior. JSONPlaceholder is a public demo API: its write operations are simulated and no personal data is sent.
 
 Run tests that do not call the external API:
 
@@ -144,14 +168,14 @@ The client also accepts `base_url` in its constructor. The request timeout defau
 
 GitHub Actions runs static checks, isolated unit tests and the complete suite on Python 3.10 and 3.12 when files under `api-automation/` or the workflow change. JUnit and Allure result files are uploaded as artifacts, including when tests fail.
 
-- [Latest workflow runs](https://github.com/blvxx/portfolio/actions/workflows/api-automation.yml)
+- [Latest workflow runs](https://github.com/blvxx/qa-engineering-labs/actions/workflows/api-automation.yml)
 - [Workflow definition](../../.github/workflows/api-automation.yml)
 
 Check the Actions tab for the actual result of each run; workflow configuration alone does not prove that a run passed.
 
-### Latest verified CI evidence
+### Previous CI evidence
 
-The latest reviewed run on **23 November 2026** completed successfully on both supported Python versions: **3.10 and 3.12**. Each matrix job passed Ruff, **26 isolated unit tests**, and the complete **62-test API suite**. This includes the loopback HTTP transport fault-injection check. Both versions uploaded JUnit and Allure results.
+The previously reviewed run on **23 November 2026** completed successfully on Python **3.10 and 3.12**, before the deterministic/live test split. Its 62-test result is historical evidence for that revision; the new split and response-contract checks should be verified by the next workflow run.
 
 [Open the successful CI run](https://github.com/blvxx/portfolio/actions/runs/45102695248) · [Python 3.10 report bundle](https://github.com/blvxx/portfolio/actions/runs/45102695248/artifacts/14786485505) · [Python 3.12 report bundle](https://github.com/blvxx/portfolio/actions/runs/45102695248/artifacts/14785513694)
 
@@ -160,12 +184,14 @@ The latest reviewed run on **23 November 2026** completed successfully on both s
 ```text
 api-automation/
 ├── api_client.py
+├── api_contract.py
 ├── pytest.ini
 ├── pyproject.toml
 ├── requirements.txt
 ├── requirements-dev.txt
 ├── .gitignore
 ├── docs/
+│   ├── test-cases.md
 │   └── test-plan.md
 ├── schemas/
 │   ├── post.schema.json
@@ -176,6 +202,7 @@ api-automation/
 │   └── README.md
 └── tests/
     ├── test_api_client.py
+    ├── test_api_contract_local.py
     ├── test_client_resilience.py
     ├── test_http_transport.py
     └── test_posts_api.py
@@ -184,6 +211,7 @@ api-automation/
 ## Known limitations and next steps
 
 - The public demo API may be temporarily unavailable or slow; live API tests can therefore fail because of external conditions.
+- A live API failure is external evidence until the same contract failure is reproduced against a controlled response or confirmed against the official API guide.
 - Demo write operations are not persistent and must not be treated as database persistence checks.
 - The project currently focuses on the Posts resource; the optional bearer-token setting demonstrates client configuration, not a verified authorization flow against the public demo API.
 - No database, load, security or production end-to-end coverage is claimed.

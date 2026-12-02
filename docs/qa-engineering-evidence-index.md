@@ -21,7 +21,7 @@ I combine functional, regression, exploratory and API testing with Python/Playwr
 
 | Area | Evidence | What it demonstrates |
 |---|---|---|
-| API automation | [Python API Automation](./api-automation/) — 62 tests; CI on Python 3.10 and 3.12 | REST CRUD, JSON Schema, positive/negative cases, pagination, timeouts, safe retry boundaries |
+| API automation | [Python API Automation](./api-automation/) — deterministic offline suite plus a separate opt-in live JSONPlaceholder group | REST contract/schema checks, positive/negative cases, pagination, timeouts, safe retry boundaries |
 | API quality / test design | [Booking API QA Sandbox](./qa-cases/api-contract-negative/) — 31 tests; 100% statement coverage for app.py and store.py | Risk-based coverage, authorization, idempotency, booking invariants, boundary validation and traceability |
 | Web checkout regression | [Checkout & Cart QA](./qa-cases/checkout-regression/) — 24 Playwright scenarios | Revenue-critical flows, calculations, promotions, stock limits, form validation and duplicate-submit protection |
 | UI automation + manual QA | [Playwright QA Lab](https://github.com/blvxx/E2E-Automation) — 11 E2E tests and 20 documented manual cases | Browser regression, accessibility checks, persistence, responsive smoke and defect documentation |
@@ -42,7 +42,7 @@ A reusable REST client and automated suite against the public JSONPlaceholder de
 - Retry policy verifies that transient read requests can retry while write requests are not automatically replayed.
 - Importable Postman collection and CI reporting.
 
-**Evidence:** [README and test plan](./api-automation/) · [Successful CI run — 24 Nov 2026](https://github.com/blvxx/qa-engineering-labs/actions/runs/45370801546)
+**Evidence:** [README, test plan and cases](./api-automation/) · [Earlier CI baseline — before live/deterministic split](https://github.com/blvxx/qa-engineering-labs/actions/runs/45370801546)
 
 **Boundary:** JSONPlaceholder simulates writes; successful POST/PUT/PATCH/DELETE responses do not prove persistent server-side changes. The suite does not claim production authentication, database, load or security coverage.
 
@@ -161,9 +161,9 @@ The casebook separates implemented portfolio prototypes from commercial concepts
 
 ## CI evidence
 
-Latest verified successful runs reviewed on 24 and 28 November 2026:
+Previously reviewed successful runs from 24 and 28 November 2026. The API result predates the new deterministic/live split; current changes need their own CI result:
 
-- [API Automation](https://github.com/blvxx/qa-engineering-labs/actions/runs/45370801546) — 62 tests passed on Python 3.10 and 3.12.
+- [API Automation](https://github.com/blvxx/qa-engineering-labs/actions/runs/45370801546) — earlier 62-test run on Python 3.10 and 3.12.
 - [Booking API QA](https://github.com/blvxx/qa-engineering-labs/actions/runs/45370801735) — 31 tests; 100% statement coverage on app.py and store.py.
 - [Checkout Regression](https://github.com/blvxx/qa-engineering-labs/actions/runs/45370801852) — 24 browser scenarios passed.
 - [FinTech QA Platform](https://github.com/blvxx/qa-engineering-labs/actions/runs/46150287622) — quality, Compose smoke and UI E2E jobs passed.

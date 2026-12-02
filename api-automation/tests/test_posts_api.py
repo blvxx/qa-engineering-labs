@@ -8,6 +8,7 @@ import pytest
 from jsonschema import Draft202012Validator, FormatChecker, ValidationError, validate
 
 from api_client import PostsApiClient
+from api_contract import assert_json_response
 
 
 SCHEMA_DIR = Path(__file__).parent.parent / "schemas"
@@ -41,17 +42,11 @@ def comment_schema():
     return COMMENT_SCHEMA
 
 
-def assert_json_response(response, expected_status=200):
-    """Assert the common JSON API response contract."""
-    assert response.status_code == expected_status
-    content_type = response.headers.get("Content-Type", "")
-    assert "application/json" in content_type.lower()
-
-
 @allure.feature("Posts API")
 @allure.story("List posts")
 @pytest.mark.smoke
 @pytest.mark.contract
+@pytest.mark.live
 def test_get_posts_returns_100_schema_valid_items(api_client, schema):
     response = api_client.get_posts()
     assert_json_response(response)
@@ -69,6 +64,7 @@ def test_get_posts_returns_100_schema_valid_items(api_client, schema):
 @allure.story("Get post details")
 @pytest.mark.smoke
 @pytest.mark.contract
+@pytest.mark.live
 def test_get_single_post_has_required_fields_and_schema(api_client, schema):
     response = api_client.get_post(1)
     assert_json_response(response)
@@ -86,6 +82,7 @@ def test_get_single_post_has_required_fields_and_schema(api_client, schema):
 @allure.feature("Posts API")
 @allure.story("Valid post IDs")
 @pytest.mark.contract
+@pytest.mark.live
 @pytest.mark.parametrize("post_id", [1, 10, 50, 100])
 def test_get_post_by_valid_ids(api_client, schema, post_id):
     response = api_client.get_post(post_id)
@@ -99,6 +96,7 @@ def test_get_post_by_valid_ids(api_client, schema, post_id):
 @allure.feature("Posts API")
 @allure.story("Filter posts by user")
 @pytest.mark.contract
+@pytest.mark.live
 @pytest.mark.parametrize("user_id", [1, 2, 5, 10])
 def test_filter_posts_by_user_id(api_client, schema, user_id):
     response = api_client.get_posts(userId=user_id)
@@ -116,6 +114,7 @@ def test_filter_posts_by_user_id(api_client, schema, user_id):
 @allure.feature("Post relationships")
 @allure.story("Retrieve comments for a post")
 @pytest.mark.contract
+@pytest.mark.live
 @pytest.mark.parametrize("post_id", [1, 10, 100])
 def test_get_post_comments_returns_related_comments(api_client, comment_schema, post_id):
     response = api_client.get_post_comments(post_id)
@@ -137,6 +136,7 @@ def test_get_post_comments_returns_related_comments(api_client, comment_schema, 
 @allure.feature("Post relationships")
 @allure.story("Unknown parent resource")
 @pytest.mark.negative
+@pytest.mark.live
 def test_unknown_post_has_no_related_comments(api_client):
     response = api_client.get_post_comments(999999)
     assert_json_response(response)
@@ -145,6 +145,7 @@ def test_unknown_post_has_no_related_comments(api_client):
 @allure.feature("Posts API")
 @allure.story("Create post")
 @pytest.mark.crud
+@pytest.mark.live
 @pytest.mark.parametrize(
     "payload",
     [
@@ -174,6 +175,7 @@ def test_create_post_returns_created_resource(api_client, schema, create_post_sc
 @allure.feature("Posts API")
 @allure.story("Replace post with PUT")
 @pytest.mark.crud
+@pytest.mark.live
 def test_put_replaces_post_fields(api_client, schema):
     payload = {
         "id": 1,
@@ -193,6 +195,7 @@ def test_put_replaces_post_fields(api_client, schema):
 @allure.feature("Posts API")
 @allure.story("Partially update post with PATCH")
 @pytest.mark.crud
+@pytest.mark.live
 def test_patch_updates_only_requested_field(api_client, schema):
     payload = {"title": "PATCH updated title"}
 
@@ -210,6 +213,7 @@ def test_patch_updates_only_requested_field(api_client, schema):
 @allure.feature("Posts API")
 @allure.story("Delete post")
 @pytest.mark.crud
+@pytest.mark.live
 @pytest.mark.parametrize("post_id", [1, 10, 100])
 def test_delete_post_returns_success(api_client, post_id):
     response = api_client.delete_post(post_id)
@@ -219,6 +223,7 @@ def test_delete_post_returns_success(api_client, post_id):
 @allure.feature("Posts API")
 @allure.story("Negative post ID scenarios")
 @pytest.mark.negative
+@pytest.mark.live
 @pytest.mark.parametrize("post_id", [0, -1, 999999])
 def test_unknown_or_invalid_post_id_returns_404(api_client, post_id):
     response = api_client.get_post(post_id)
@@ -229,6 +234,7 @@ def test_unknown_or_invalid_post_id_returns_404(api_client, post_id):
 @allure.feature("Posts API")
 @allure.story("Unknown user filter")
 @pytest.mark.negative
+@pytest.mark.live
 @pytest.mark.parametrize("user_id", [0, 999, -5])
 def test_filter_with_unknown_user_returns_empty_list(api_client, user_id):
     response = api_client.get_posts(userId=user_id)

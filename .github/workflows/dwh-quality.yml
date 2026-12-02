@@ -48,3 +48,5 @@ jobs:
         run: python src/pipeline.py
       - name: Run unit tests
         run: pytest -q
+      - name: Verify ETL success and fail-closed data quality gate
+        run: pytest -m integration -q
