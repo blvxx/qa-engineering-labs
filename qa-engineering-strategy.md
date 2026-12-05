@@ -1,7 +1,7 @@
 # QA Engineering Strategy — Artem Kalinin
 
 **Focus:** risk-based quality engineering for API, web, mobile and transactional products  
-**Portfolio level:** demonstrates middle-level QA responsibilities: test strategy, risk ownership, integration thinking, release criteria and evidence-based reporting.
+**Engineering scope:** risk ownership, integration thinking, release criteria and evidence-based reporting across the portfolio test environments.
 
 > This is a reusable QA strategy authored for portfolio demonstration. It describes the approach applied to the portfolio sandboxes; it is not presented as a strategy approved or executed in a commercial client environment.
 
