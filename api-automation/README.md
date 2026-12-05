@@ -1,6 +1,6 @@
 # API Automation — Python, pytest, requests
 
-[![API Automation](https://github.com/blvxx/portfolio/actions/workflows/api-automation.yml/badge.svg)](https://github.com/blvxx/portfolio/actions/workflows/api-automation.yml)
+[![API Automation](https://github.com/blvxx/qa-engineering-labs/actions/workflows/api-automation.yml/badge.svg)](https://github.com/blvxx/qa-engineering-labs/actions/workflows/api-automation.yml)
 
 Portfolio project demonstrating REST API test automation: a reusable HTTP client, CRUD request coverage, strict JSON Schema checks, parametrized positive and negative scenarios, isolated unit tests, a Postman collection, static analysis, Allure labels, and GitHub Actions CI.
 
@@ -144,7 +144,7 @@ The client also accepts `base_url` in its constructor. The request timeout defau
 
 GitHub Actions runs static checks, isolated unit tests and the complete suite on Python 3.10 and 3.12 when files under `api-automation/` or the workflow change. JUnit and Allure result files are uploaded as artifacts, including when tests fail.
 
-- [Latest workflow runs](https://github.com/blvxx/portfolio/actions/workflows/api-automation.yml)
+- [Latest workflow runs](https://github.com/blvxx/qa-engineering-labs/actions/workflows/api-automation.yml)
 - [Workflow definition](../../.github/workflows/api-automation.yml)
 
 Check the Actions tab for the actual result of each run; workflow configuration alone does not prove that a run passed.
