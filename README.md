@@ -1,5 +1,9 @@
 # QA Engineering Labs — API, E2E & Data Quality Testing
 
+<!-- PROFILE_CARD_START -->
+<!-- Shared personal card will be added after the final image is supplied. Planned path: assets/profile-card.png -->
+<!-- PROFILE_CARD_END -->
+
 > **Portfolio navigation:** use the [single career portfolio](https://blvxx.github.io/portfolio/) for the employer-facing overview. This repository contains supporting QA evidence: test projects, automation code, test strategies, reports and CI workflows.
 
 
