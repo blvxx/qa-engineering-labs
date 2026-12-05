@@ -1,6 +1,6 @@
 # QA Engineering Labs — API, E2E & Data Quality Testing
 
-> **Portfolio navigation:** use the [single career portfolio](https://blvxx.github.io/portfolio/) for the employer-facing overview. This repository contains supporting QA evidence: test projects, automation code, test strategies, reports and CI workflows.
+> **Engineering context:** this repository is the QA and data-quality branch of the [blvxx Independent Engineering lab](https://blvxx.github.io/portfolio/). It contains runnable test projects, automation code, test strategies, reports and CI workflows. See the [QA Engineering case study](https://blvxx.github.io/portfolio/case-studies.html#qa) for the architecture and evidence map.
 
 
 **Web/API Testing · Python Automation · Integration & Data Quality**
@@ -11,7 +11,6 @@ This repository groups reproducible QA case studies across functional, regressio
 <!-- Approved original 400x400 visual card. Add at assets/profile-card.webp without cropping or resizing. -->
 <!-- PROFILE_CARD_END -->
 
-**Target roles:** QA Engineer · Manual QA Engineer · API Tester · QA Automation Engineer (Python) · Integration QA · Data QA
 
 **Mobile scope note:** the repository includes mobile/Android TV test-design checklists and scenario libraries. These documents demonstrate test-design knowledge; they are not presented as evidence of a completed physical-device compatibility matrix.
 
