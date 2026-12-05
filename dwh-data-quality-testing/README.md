@@ -1,6 +1,6 @@
 # DWH Data Quality & ETL Testing Platform
 
-[![DWH Data Quality CI](https://github.com/blvxx/qa-engineering-portfolio/actions/workflows/dwh-quality.yml/badge.svg)](https://github.com/blvxx/qa-engineering-portfolio/actions/workflows/dwh-quality.yml)
+[![DWH Data Quality CI](https://github.com/blvxx/qa-engineering-labs/actions/workflows/dwh-quality.yml/badge.svg)](https://github.com/blvxx/qa-engineering-labs/actions/workflows/dwh-quality.yml)
 
 > Independent portfolio lab using synthetic invoice data. Not a production bank/DWH implementation and not prior commercial Airflow or Cube experience.
 
@@ -81,7 +81,7 @@ See [test scenarios](docs/test-scenarios.md), [source-to-target mapping](docs/so
 
 ## Verified CI evidence
 
-[Successful DWH Data Quality CI run — 24 November 2026](https://github.com/blvxx/qa-engineering-portfolio/actions/runs/45413753188). The workflow successfully compiled the source and DAG, ran the PostgreSQL pipeline and quality gates, and completed the Python unit tests.
+[Successful DWH Data Quality CI run — 24 November 2026](https://github.com/blvxx/qa-engineering-labs/actions/runs/46870018237). The workflow successfully compiled the source and DAG, ran the PostgreSQL pipeline and quality gates, and completed the Python unit tests.
 
 ## Limitations
 
