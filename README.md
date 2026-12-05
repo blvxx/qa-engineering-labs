@@ -49,6 +49,12 @@ This repository is the dedicated QA entry point. Selected projects, executable t
 - [Mobile / Android TV / Smart TV Checklist](./qa-mobile-tv-checklist.md) — device matrix, installation, lifecycle, network, remote navigation and media scenarios.
 - [QA & Commercial Problem-Solving Casebook](./qa-commercial-casebook.md) — e-commerce, financial integrity, wholesale order intake and AI-assisted support cases.
 
+## Quality gates at a glance
+
+![QA quality gates](./docs/qa-quality-gates.svg)
+
+The gates describe the evidence path from requirements and risk analysis to an explicit release decision.
+
 ## How I approach quality
 
 1. Clarify requirements, acceptance criteria, dependencies and assumptions.
