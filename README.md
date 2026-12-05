@@ -1,15 +1,15 @@
 # QA Engineering Labs — API, E2E & Data Quality Testing
 
-<!-- PROFILE_CARD_START -->
-<!-- Approved original 400x400 visual card. Add at assets/profile-card.webp without cropping or resizing. -->
-<!-- PROFILE_CARD_END -->
-
 > **Portfolio navigation:** use the [single career portfolio](https://blvxx.github.io/portfolio/) for the employer-facing overview. This repository contains supporting QA evidence: test projects, automation code, test strategies, reports and CI workflows.
 
 
 **Web/API Testing · Python Automation · Integration & Data Quality**
 
 This repository groups reproducible QA case studies across functional, regression, exploratory, API and integration testing. The labs combine test design with Python, pytest, Playwright, SQL and Docker-based environments. Its focus is risk-based coverage, reliable user journeys, data integrity, defect investigation and evidence-based release decisions.
+
+<!-- PROFILE_CARD_START -->
+<!-- Approved original 400x400 visual card. Add at assets/profile-card.webp without cropping or resizing. -->
+<!-- PROFILE_CARD_END -->
 
 **Target roles:** QA Engineer · Manual QA Engineer · API Tester · QA Automation Engineer (Python) · Integration QA · Data QA
 
