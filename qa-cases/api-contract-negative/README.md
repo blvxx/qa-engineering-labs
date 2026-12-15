@@ -71,7 +71,7 @@ pytest --cov=app --cov=store --cov-report=term-missing --cov-report=xml
 
 ## CI evidence
 
-GitHub Actions runs the suite on pushes and pull requests affecting this case, and can be started manually. The workflow enforces **100% statement coverage** for `app.py` and `store.py`, then publishes JUnit XML and coverage XML. The latest verified CI run completed with **31 passed**, both modules at **100%**, and the coverage gate satisfied: [GitHub Actions run](https://github.com/blvxx/portfolio/actions/runs/44993766677). [Download the JUnit + coverage artifact](https://github.com/blvxx/portfolio/actions/runs/44993705856/artifacts/14742666986).
+GitHub Actions runs the suite on pushes and pull requests affecting this case, and can be started manually. The workflow enforces **100% statement coverage** for `app.py` and `store.py`, then publishes JUnit XML and coverage XML. The local verification record documents **31 passed** with both modules at **100% statement coverage**; this is a historical local result, not a claim about the latest run in the current repository. Use the [current Booking API workflow](https://github.com/blvxx/qa-engineering-labs/actions/workflows/qa-booking-api.yml) for live CI status and artifacts.
 
 ## Test design notes
 
