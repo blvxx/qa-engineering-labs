@@ -1,12 +1,12 @@
 # FinTech QA Engineering Platform
 
-[![FinTech QA Platform](https://github.com/blvxx/portfolio/actions/workflows/fintech-qa-platform.yml/badge.svg)](https://github.com/blvxx/portfolio/actions/workflows/fintech-qa-platform.yml)
+[![FinTech QA Platform](https://github.com/blvxx/qa-engineering-labs/actions/workflows/fintech-qa-platform.yml/badge.svg)](https://github.com/blvxx/qa-engineering-labs/actions/workflows/fintech-qa-platform.yml)
 
 An end-to-end QA engineering portfolio project for a fictional payment product. It demonstrates manual test design, REST API testing, service integration, database validation, Python automation, browser E2E testing and CI reporting.
 
 Demo environment only. No real money, banks, customer records or production systems are involved.
 
-**Recruiter presentation:** [Open the project overview](overview.html) · [Live GitHub Pages version](https://blvxx.github.io/portfolio/fintech-qa-platform/overview.html)
+**Recruiter presentation:** [Open the project overview](overview.html) · [Live GitHub Pages version](https://github.com/blvxx/qa-engineering-labs/tree/main/fintech-qa-platform)
 
 ## Architecture
 
