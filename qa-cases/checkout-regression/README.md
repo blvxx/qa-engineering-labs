@@ -2,7 +2,7 @@
 
 <sub>Manual QA design · Playwright · Python · pytest · Chromium · browser traces · GitHub Actions</sub>
 
-![Checkout E2E](https://github.com/blvxx/portfolio/actions/workflows/qa-checkout-regression.yml/badge.svg)
+![Checkout E2E](https://github.com/blvxx/qa-engineering-labs/actions/workflows/qa-checkout-regression.yml/badge.svg)
 
 A self-contained web application and browser regression suite focused on the revenue-critical checkout path. It demonstrates risk-based test design, data-driven state transitions, price calculation assertions, form validation, duplicate-submit protection and responsive smoke testing.
 
