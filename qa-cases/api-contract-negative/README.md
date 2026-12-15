@@ -2,7 +2,7 @@
 
 <sub>Python · FastAPI · pytest · Pydantic · HTTP contract testing · coverage · GitHub Actions</sub>
 
-![Booking API QA](https://github.com/blvxx/portfolio/actions/workflows/qa-booking-api.yml/badge.svg)
+![Booking API QA](https://github.com/blvxx/qa-engineering-labs/actions/workflows/qa-booking-api.yml/badge.svg)
 
 A self-contained API system and automated quality suite built around a fictional booking service. The project demonstrates how to translate API requirements into risk-based tests, isolate test state, verify contracts and protect critical booking invariants.
 
