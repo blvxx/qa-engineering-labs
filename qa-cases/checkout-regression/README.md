@@ -59,7 +59,7 @@ The suite loads repository HTML, CSS and JavaScript into an isolated browser pag
 
 ## CI evidence
 
-GitHub Actions runs the browser regression suite on relevant pushes and pull requests. The latest verified suite completed with **24 passed in Chromium (35 seconds)**: [GitHub Actions run](https://github.com/blvxx/portfolio/actions/runs/44993763830). The workflow uploaded the JUnit report and per-test Playwright traces as an evidence bundle: [download CI artifact](https://github.com/blvxx/portfolio/actions/runs/44993763830/artifacts/14742947149). Failure screenshots are also captured and uploaded when a test fails.
+GitHub Actions runs the browser regression suite on relevant pushes and pull requests. The documented local verification completed **24 Chromium scenarios**; this historical result is not presented as the latest run in the current repository. Use the [current Checkout Regression workflow](https://github.com/blvxx/qa-engineering-labs/actions/workflows/qa-checkout-regression.yml) for live CI status and downloadable artifacts. Failure screenshots are captured and uploaded when a test fails.
 
 ## Limitations
 
