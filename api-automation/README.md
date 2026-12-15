@@ -153,7 +153,7 @@ Check the Actions tab for the actual result of each run; workflow configuration 
 
 The latest reviewed run on **23 November 2026** completed successfully on both supported Python versions: **3.10 and 3.12**. Each matrix job passed Ruff, **26 isolated unit tests**, and the complete **62-test API suite**. This includes the loopback HTTP transport fault-injection check. Both versions uploaded JUnit and Allure results.
 
-[Open the successful CI run](https://github.com/blvxx/portfolio/actions/runs/45102695248) · [Python 3.10 report bundle](https://github.com/blvxx/portfolio/actions/runs/45102695248/artifacts/14786485505) · [Python 3.12 report bundle](https://github.com/blvxx/portfolio/actions/runs/45102695248/artifacts/14785513694)
+[Current API Automation workflow and run history](https://github.com/blvxx/qa-engineering-labs/actions/workflows/api-automation.yml). Historical run and artifact IDs from the former `portfolio` repository are not valid evidence links for this repository.
 
 ## Project structure
 
