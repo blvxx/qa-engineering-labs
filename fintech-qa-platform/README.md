@@ -139,7 +139,7 @@ The latest reviewed run on **23 November 2026** completed successfully across al
 - **Compose smoke:** the payment-to-ledger transaction, idempotent replay, account-balance invariant, Prometheus/Grafana readiness and guarded local Ledger outage/recovery drill passed.
 - **UI E2E:** the Docker stack started, Playwright browser tests passed, the Allure HTML report and screenshots were generated, and the evidence bundle was uploaded.
 
-[Open the successful GitHub Actions run](https://github.com/blvxx/portfolio/actions/runs/45100258032) · [JUnit report artifact](https://github.com/blvxx/portfolio/actions/runs/45100258032/artifacts/14784877944) · [Operational drill evidence](https://github.com/blvxx/portfolio/actions/runs/45100258032/artifacts/14784644214) · [Allure report and screenshots](https://github.com/blvxx/portfolio/actions/runs/45100258032/artifacts/14784194837)
+[Current FinTech QA workflow and run history](https://github.com/blvxx/qa-engineering-labs/actions/workflows/fintech-qa-platform.yml). Historical run and artifact IDs from the former `portfolio` repository are not valid evidence links for this repository.
 
 ## Known limitations
 
