@@ -1,4 +1,7 @@
 from fastapi.testclient import TestClient
+from sqlalchemy import text
+
+from services.ledger_service.models import LedgerEntry, LedgerTransfer
 
 from services.common.database import get_db
 from services.ledger_service.main import app
@@ -72,5 +75,54 @@ def test_transfer_rejects_same_account(test_session_factory):
                 "currency": "RUB",
             })
             assert response.status_code == 422
+    finally:
+        app.dependency_overrides.clear()
+
+def test_transfer_rolls_back_header_and_both_entries_on_partial_database_failure(
+    test_session_factory,
+):
+    setup = test_session_factory()
+    try:
+        setup.execute(text(
+            """
+            CREATE TRIGGER reject_credit_entry
+            BEFORE INSERT ON ledger_entries
+            WHEN NEW.account_id = 'merchant-rollback'
+            BEGIN
+                SELECT RAISE(ABORT, 'simulated credit entry failure');
+            END
+            """
+        ))
+        setup.commit()
+    finally:
+        setup.close()
+
+    configure_db(test_session_factory)
+    payload = {
+        "idempotency_key": "ledger-partial-write-0001",
+        "from_account": "customer-rollback",
+        "to_account": "merchant-rollback",
+        "amount_minor": 7500,
+        "currency": "RUB",
+    }
+    try:
+        with TestClient(app) as client:
+            response = client.post("/transfers", json=payload)
+            assert response.status_code == 409
+            assert response.json()["detail"] == "Transfer idempotency conflict"
+
+            debit = client.get("/accounts/customer-rollback/balance")
+            credit = client.get("/accounts/merchant-rollback/balance")
+            assert debit.json()["balance_minor"] == 0
+            assert credit.json()["balance_minor"] == 0
+
+        db = test_session_factory()
+        try:
+            assert db.query(LedgerTransfer).filter_by(
+                idempotency_key=payload["idempotency_key"]
+            ).count() == 0
+            assert db.query(LedgerEntry).count() == 0
+        finally:
+            db.close()
     finally:
         app.dependency_overrides.clear()
