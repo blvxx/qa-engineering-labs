@@ -1,0 +1,36 @@
+name: QA project inventory integrity
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "qa-project-inventory.json"
+      - "scripts/validate_qa_inventory.py"
+      - ".github/workflows/qa-inventory.yml"
+      - "README.md"
+      - "docs/qa-engineering-evidence-index.md"
+  pull_request:
+    paths:
+      - "qa-project-inventory.json"
+      - "scripts/validate_qa_inventory.py"
+      - ".github/workflows/qa-inventory.yml"
+      - "README.md"
+      - "docs/qa-engineering-evidence-index.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inventory:
+    name: Validate isolated QA project inventory
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate project paths, workflow ownership and evidence summaries
+        run: python scripts/validate_qa_inventory.py
