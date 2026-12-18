@@ -81,7 +81,7 @@ See [test scenarios](docs/test-scenarios.md), [source-to-target mapping](docs/so
 
 ## Verified CI evidence
 
-[Successful DWH Data Quality CI run — 24 November 2026](https://github.com/blvxx/qa-engineering-labs/actions/runs/46870018237). The workflow successfully compiled the source and DAG, ran the PostgreSQL pipeline and quality gates, and completed the Python unit tests.
+[Successful DWH Data Quality CI run — 5 December 2026](https://github.com/blvxx/qa-engineering-labs/actions/runs/47507967082). The workflow successfully compiled the source and DAG, ran the PostgreSQL pipeline and quality gates, and completed the Python unit tests. This is the latest verified run for the unchanged DWH source path; use the workflow history below for any later run.
 
 ## Limitations
 
