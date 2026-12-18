@@ -139,7 +139,7 @@ A reproducible mini warehouse built with synthetic invoice batches to demonstrat
 - DQ rules for row counts, invoice-key uniqueness, required identifiers/dates, positive amounts, allow-listed currency/status values, core uniqueness and mart/core reconciliation.
 - PostgreSQL pipeline, compile checks and unit tests in the dedicated CI workflow.
 
-**Evidence:** [Project README](./dwh-data-quality-testing/) · [Test scenarios](./dwh-data-quality-testing/docs/test-scenarios.md) · [Successful PostgreSQL CI run — 5 Dec 2026](https://github.com/blvxx/qa-engineering-labs/actions/runs/47507967082) · [Current DWH workflow history](https://github.com/blvxx/qa-engineering-labs/actions/workflows/dwh-quality.yml)
+**Evidence:** [Project README](./dwh-data-quality-testing/) · [Test scenarios](./dwh-data-quality-testing/docs/test-scenarios.md) · [Current-main PostgreSQL CI — 18 Dec 2026](https://github.com/blvxx/qa-engineering-labs/actions/runs/50286857087) · [Current DWH workflow history](https://github.com/blvxx/qa-engineering-labs/actions/workflows/dwh-quality.yml)
 
 **Boundary:** synthetic data only; one PostgreSQL instance represents logical warehouse layers. Cube REST API and dbt remain design-only extensions; this is not an MPP benchmark or production CDC platform.
 
