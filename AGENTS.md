@@ -4,7 +4,7 @@
 A monorepo of independent QA automation and data-quality case studies. Each child project has its own dependencies, service topology and test command. Do not install or run all child requirements in one shared environment by default.
 
 ## First reads
-Read root README.md and qa-engineering-strategy.md. Then read the selected child README, test plan, pytest config, requirements and associated workflow in .github/workflows/.
+Read root README.md, qa-project-inventory.json and qa-engineering-strategy.md. Then read the selected child README, test plan, pytest config, requirements and associated workflow in .github/workflows/.
 
 ## Child project map
 - api-automation/: Python HTTP client/pytest REST suite, schemas and Postman materials.
@@ -26,4 +26,4 @@ Read root README.md and qa-engineering-strategy.md. Then read the selected child
 - Update root README counts and CI links only from successful current runs.
 
 ## Verification
-Execute only the selected child project's test instructions unless the task explicitly asks for a full matrix. Record exact workflow, Python/Node version, services and result. Root README is an index, not a universal test runner.
+Execute only the selected child project's test instructions unless the task explicitly asks for a full matrix. Record exact workflow, Python/Node version, services and result. Run `python scripts/validate_qa_inventory.py` after changing child paths, dependency ownership, workflow triggers or published evidence summaries. Root README is an index, not a universal test runner; never install every child dependency into one shared environment.
