@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "repository": "blvxx/qa-engineering-labs",
+  "execution_policy": {
+    "child_projects_are_isolated": true,
+    "run_all_child_suites_from_repository_root": false,
+    "install_shared_child_dependencies": false,
+    "synthetic_or_demo_data_only": true,
+    "note": "This manifest is an inventory and boundary check. It does not execute child test suites; each child workflow owns its environment, services, dependencies and result artifacts."
+  },
+  "projects": [
+    {
+      "id": "python-api-automation",
+      "kind": "local",
+      "path": "api-automation",
+      "readme": "api-automation/README.md",
+      "requirements_file": "api-automation/requirements-dev.txt",
+      "workflow": ".github/workflows/api-automation.yml",
+      "python_versions": [
+        "3.10",
+        "3.12"
+      ],
+      "services": [],
+      "test_commands": [
+        "python -m pip install -r requirements-dev.txt",
+        "ruff check api_client.py tests/",
+        "pytest -m unit -ra",
+        "pytest -ra --junitxml=reports/junit.xml --alluredir=allure-results"
+      ],
+      "evidence_summary": "62 tests",
+      "scope": "JSONPlaceholder demo API plus isolated client tests and deterministic local HTTP fault injection; not a production API."
+    },
+    {
+      "id": "booking-api-contract-negative",
+      "kind": "local",
+      "path": "qa-cases/api-contract-negative",
+      "readme": "qa-cases/api-contract-negative/README.md",
+      "requirements_file": "qa-cases/api-contract-negative/requirements.txt",
+      "workflow": ".github/workflows/qa-booking-api.yml",
+      "python_versions": [
+        "3.12"
+      ],
+      "services": [],
+      "test_commands": [
+        "python -m pip install -r requirements.txt",
+        "pytest -v --cov=app --cov=store --cov-report=term-missing --cov-fail-under=100 --junitxml=pytest-report.xml"
+      ],
+      "evidence_summary": "31 tests",
+      "scope": "Fictional booking API with an in-memory store and simplified test-token authentication."
+    },
+    {
+      "id": "checkout-browser-regression",
+      "kind": "local",
+      "path": "qa-cases/checkout-regression",
+      "readme": "qa-cases/checkout-regression/README.md",
+      "requirements_file": "qa-cases/checkout-regression/requirements.txt",
+      "workflow": ".github/workflows/qa-checkout-regression.yml",
+      "python_versions": [
+        "3.12"
+      ],
+      "services": [
+        "Playwright Chromium"
+      ],
+      "test_commands": [
+        "python -m pip install -r requirements.txt",
+        "python -m playwright install --with-deps chromium",
+        "pytest -v --junitxml=pytest-report.xml"
+      ],
+      "evidence_summary": "24 Playwright scenarios",
+      "scope": "Fictional local storefront; no real payment gateway, inventory backend or shipping provider."
+    },
+    {
+      "id": "fintech-qa-platform",
+      "kind": "local",
+      "path": "fintech-qa-platform",
+      "readme": "fintech-qa-platform/README.md",
+      "requirements_file": "fintech-qa-platform/requirements.txt",
+      "workflow": ".github/workflows/fintech-qa-platform.yml",
+      "python_versions": [
+        "3.12"
+      ],
+      "services": [
+        "Docker Compose",
+        "PostgreSQL",
+        "Prometheus",
+        "Grafana",
+        "Playwright Chromium"
+      ],
+      "test_commands": [
+        "python -m pip install -r requirements.txt",
+        "ruff check services tests e2e",
+        "pytest tests --junitxml=reports/junit.xml",
+        "docker compose up --build -d",
+        "pytest e2e --alluredir=allure-results --junitxml=reports/ui-junit.xml",
+        "docker compose down -v"
+      ],
+      "evidence_summary": null,
+      "scope": "Fictional payment and ledger sandbox; controlled local integration and recovery drill, not a production payment service."
+    },
+    {
+      "id": "dwh-data-quality",
+      "kind": "local",
+      "path": "dwh-data-quality-testing",
+      "readme": "dwh-data-quality-testing/README.md",
+      "requirements_file": "dwh-data-quality-testing/requirements.txt",
+      "workflow": ".github/workflows/dwh-quality.yml",
+      "python_versions": [
+        "3.11"
+      ],
+      "services": [
+        "PostgreSQL 16"
+      ],
+      "test_commands": [
+        "python -m pip install -r requirements.txt",
+        "python -m compileall -q src dags tests",
+        "python src/pipeline.py",
+        "pytest -q"
+      ],
+      "evidence_summary": null,
+      "scope": "Layered warehouse pipeline with PostgreSQL quality gates; Airflow is a separately documented local orchestration layer."
+    }
+  ],
+  "supporting_repositories": [
+    {
+      "id": "cross-browser-e2e-lab",
+      "repository": "blvxx/E2E-Automation",
+      "readme_url": "https://github.com/blvxx/E2E-Automation",
+      "workflows": [
+        "https://github.com/blvxx/E2E-Automation/actions/workflows/playwright.yml",
+        "https://github.com/blvxx/E2E-Automation/actions/workflows/taskboard-spa.yml"
+      ],
+      "evidence_summaries": [
+        "30 browser scenarios (20 Todo + 10 Workboard)",
+        "20 documented manual cases"
+      ],
+      "scope": "Separate repository and Node/Playwright environment; intentionally not installed as a child project in this monorepo."
+    }
+  ]
+}
