@@ -161,13 +161,15 @@ The casebook separates implemented portfolio prototypes from commercial concepts
 
 ## CI evidence
 
-Latest verified successful runs reviewed on 24 and 28 November 2026:
+These workflow entry points expose the run history, commit SHA, job results and downloadable artifacts. A successful historical run is not evidence that the current main revision has passed; check the selected run before making a release claim.
 
-- [API Automation](https://github.com/blvxx/qa-engineering-labs/actions/runs/45370801546) — 62 tests passed on Python 3.10 and 3.12.
-- [Booking API QA](https://github.com/blvxx/qa-engineering-labs/actions/runs/45370801735) — 31 tests; 100% statement coverage on app.py and store.py.
-- [Checkout Regression](https://github.com/blvxx/qa-engineering-labs/actions/runs/45370801852) — 24 browser scenarios passed.
-- [FinTech QA Platform](https://github.com/blvxx/qa-engineering-labs/actions/runs/46150287622) — quality, Compose smoke and UI E2E jobs passed.
-- [Playwright QA Lab](https://github.com/blvxx/E2E-Automation/actions/runs/46154202587) — 11 browser E2E tests passed.
+- [API Automation — Python 3.10 / 3.12](https://github.com/blvxx/qa-engineering-labs/actions/workflows/api-automation.yml)
+- [Booking API QA](https://github.com/blvxx/qa-engineering-labs/actions/workflows/qa-booking-api.yml)
+- [Checkout Regression](https://github.com/blvxx/qa-engineering-labs/actions/workflows/qa-checkout-regression.yml)
+- [FinTech QA Platform — quality, Compose smoke and UI E2E](https://github.com/blvxx/qa-engineering-labs/actions/workflows/fintech-qa-platform.yml)
+- [DWH Data Quality](https://github.com/blvxx/qa-engineering-labs/actions/workflows/dwh-quality.yml)
+- [Todo cross-browser Playwright](https://github.com/blvxx/E2E-Automation/actions/workflows/playwright.yml)
+- [Workboard SPA Playwright](https://github.com/blvxx/E2E-Automation/actions/workflows/taskboard-spa.yml)
 
 ## Additional engineering background
 
