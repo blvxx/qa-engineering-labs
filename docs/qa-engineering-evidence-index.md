@@ -90,7 +90,7 @@ A fictional storefront used to test a revenue-critical checkout workflow.
 
 A browser-based task tracker used for UI test design and accessibility regression.
 
-- 11 automated end-to-end scenarios.
+- 30 automated browser scenarios across two independent apps: 20 Todo scenarios and 10 Workboard scenarios.
 - 20 documented manual test cases and one exploratory responsive check.
 - Empty/whitespace validation, keyboard submission, completion, deletion and persistence.
 - Accessible names and semantic label interaction.
