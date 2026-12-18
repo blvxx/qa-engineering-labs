@@ -6,6 +6,7 @@
 
 - [x] Add an automated inventory of child projects, dependency files, test commands and CI workflows.
 - [x] Validate path containment, unique IDs, workflow ownership/path triggers, scope notes and root evidence-summary consistency in CI.
+- [x] Add standard-library regression tests for strict schema-version types and symlink-loop handling; run them before structural validation in inventory CI.
 - [ ] Generate a current CI evidence summary with exact tested commit SHA, workflow result, job conclusions and artifact links for each child.
 - [ ] Derive or cross-check root README test counts against pytest/Playwright collection or report output; text consistency alone is not enough.
 - [x] Keep mobile/TV design checklists visibly separate from physical-device results.
