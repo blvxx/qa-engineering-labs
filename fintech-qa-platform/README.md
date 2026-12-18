@@ -135,7 +135,7 @@ The GitHub Actions workflow publishes:
 
 ## Latest CI evidence
 
-The latest reviewed run on **23 November 2026** completed successfully across all three jobs:
+A recorded successful run on **23 November 2026** completed across all three jobs. This is historical evidence for that revision, not a claim that the current `main` revision has passed:
 
 - **Quality:** Ruff lint and automated API tests passed.
 - **Compose smoke:** the payment-to-ledger transaction, idempotent replay, account-balance invariant, Prometheus/Grafana readiness and guarded local Ledger outage/recovery drill passed.
