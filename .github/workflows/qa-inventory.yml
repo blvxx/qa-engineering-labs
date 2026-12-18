@@ -6,6 +6,7 @@ on:
     paths:
       - "qa-project-inventory.json"
       - "scripts/validate_qa_inventory.py"
+      - "tests/**"
       - ".github/workflows/qa-inventory.yml"
       - "README.md"
       - "docs/qa-engineering-evidence-index.md"
@@ -13,6 +14,7 @@ on:
     paths:
       - "qa-project-inventory.json"
       - "scripts/validate_qa_inventory.py"
+      - "tests/**"
       - ".github/workflows/qa-inventory.yml"
       - "README.md"
       - "docs/qa-engineering-evidence-index.md"
@@ -32,5 +34,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Test inventory validator edge cases
+        run: python -m unittest discover -s tests -p "test_*.py" -v
       - name: Validate project paths, workflow ownership and evidence summaries
         run: python scripts/validate_qa_inventory.py
