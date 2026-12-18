@@ -30,8 +30,8 @@ def resolve_repo_file(value: Any, label: str) -> Path:
     candidate = ROOT.joinpath(*relative.parts)
     try:
         resolved = candidate.resolve(strict=True)
-    except OSError as exc:
-        raise InventoryError(f"{label}: missing path {value!r}") from exc
+    except (OSError, RuntimeError) as exc:
+        raise InventoryError(f"{label}: missing or unresolvable path {value!r}") from exc
     require(resolved == ROOT or ROOT in resolved.parents, f"{label}: path escapes repository: {value!r}")
     require(resolved.is_file(), f"{label}: expected a file, got {value!r}")
     return resolved
@@ -46,7 +46,10 @@ def validate_inventory() -> tuple[int, int]:
         raise InventoryError(f"Unable to read inventory inputs: {exc}") from exc
 
     require(isinstance(manifest, dict), "Manifest root must be a JSON object")
-    require(manifest.get("schema_version") == 1, "Unsupported schema_version")
+    require(
+        type(manifest.get("schema_version")) is int and manifest["schema_version"] == 1,
+        "Unsupported schema_version",
+    )
     require(manifest.get("repository") == "blvxx/qa-engineering-labs", "Unexpected repository identity")
 
     policy = manifest.get("execution_policy")
@@ -82,8 +85,10 @@ def validate_inventory() -> tuple[int, int]:
         project_dir = ROOT / project_path
         try:
             resolved_dir = project_dir.resolve(strict=True)
-        except OSError as exc:
-            raise InventoryError(f"{label}: missing project directory {project_path!r}") from exc
+        except (OSError, RuntimeError) as exc:
+            raise InventoryError(
+                f"{label}: missing or unresolvable project directory {project_path!r}"
+            ) from exc
         require(resolved_dir.is_dir() and (resolved_dir == ROOT or ROOT in resolved_dir.parents),
                 f"{label}: invalid project directory {project_path!r}")
 
