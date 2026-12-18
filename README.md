@@ -81,7 +81,8 @@ These are implemented portfolio sandboxes and commercial solution concepts, not 
 - [Booking API — 31 tests](https://github.com/blvxx/qa-engineering-labs/actions/workflows/qa-booking-api.yml)
 - [Checkout Regression — 24 scenarios](https://github.com/blvxx/qa-engineering-labs/actions/workflows/qa-checkout-regression.yml)
 - [FinTech QA Platform](https://github.com/blvxx/qa-engineering-labs/actions/workflows/fintech-qa-platform.yml)
-- [Playwright QA Lab — 11 E2E tests](https://github.com/blvxx/E2E-Automation/actions/workflows/ci.yml)
+- [Playwright Todo — 20 scenarios across Chromium, Firefox and WebKit](https://github.com/blvxx/E2E-Automation/actions/workflows/playwright.yml)
+- [Workboard SPA — 10 scenarios across Chromium, Firefox and WebKit](https://github.com/blvxx/E2E-Automation/actions/workflows/taskboard-spa.yml)
 
 **Coverage note:** the Booking API's 100% figure is statement coverage for two named modules only; it is not branch coverage, full requirements coverage or proof of production quality. A successful workflow verifies only the checks included in that run.
 
