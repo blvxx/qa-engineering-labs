@@ -130,8 +130,7 @@
         "https://github.com/blvxx/E2E-Automation/actions/workflows/taskboard-spa.yml"
       ],
       "evidence_summaries": [
-        "30 browser scenarios (20 Todo + 10 Workboard)",
-        "20 documented manual cases"
+        "30 browser scenarios (20 Todo + 10 Workboard)"
       ],
       "scope": "Separate repository and Node/Playwright environment; intentionally not installed as a child project in this monorepo."
     }
