@@ -102,11 +102,12 @@ class QAInventoryValidatorTests(unittest.TestCase):
         readme = root / "sample" / "README.md"
         readme.unlink()
         readme.symlink_to(readme)
-        with self.assertRaisesRegex(
-            inventory.InventoryError,
-            r"projects\\[0\\]\\.readme: missing or unresolvable path",
-        ):
+        with self.assertRaises(inventory.InventoryError) as error:
             self._validate_fixture(root, manifest_path, evidence_index)
+        self.assertIn(
+            "projects[0].readme: missing or unresolvable path",
+            str(error.exception),
+        )
 
 
 if __name__ == "__main__":
