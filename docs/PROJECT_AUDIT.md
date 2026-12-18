@@ -13,7 +13,7 @@ Each child project owns its own dependencies, setup instructions, services and C
 - `qa-project-inventory.json` maps each local lab to its directory, README, dependency file, workflow, runtime versions, services, test commands and scope boundary.
 - The separate E2E Automation repository is explicitly marked as supporting/external rather than being presented as a local child project.
 - `scripts/validate_qa_inventory.py` checks unique IDs and project paths, path containment, README/requirements/workflow existence, workflow ownership/path triggers, command declarations, data boundaries and synchronization of documented evidence summaries.
-- [Inventory CI run](https://github.com/blvxx/qa-engineering-labs/actions/runs/50285990810) passed on commit `ed3303f0`. It validates metadata consistency only; it does not install dependencies or execute the child suites.
+- [Inventory CI run](https://github.com/blvxx/qa-engineering-labs/actions/runs/50285990810) passed on commit `ed3303f0`. It validates metadata consistency only; it does not install dependencies or execute the child suites. The validator and manifest were unchanged in subsequent commits.
 
 ## Verified test evidence and boundaries
 
@@ -22,7 +22,7 @@ Each child project owns its own dependencies, setup instructions, services and C
 | Python API Automation | [CI](https://github.com/blvxx/qa-engineering-labs/actions/runs/49512840956) | `c8e9b3a7` | No changes under `api-automation/` after the run. |
 | Booking API QA | [CI](https://github.com/blvxx/qa-engineering-labs/actions/runs/49512737140) | `bb0d216c` | No changes under `qa-cases/api-contract-negative/` after the run. |
 | Checkout Regression | [CI](https://github.com/blvxx/qa-engineering-labs/actions/runs/49512745508) | `41dedc28` | No changes under `qa-cases/checkout-regression/` after the run. |
-| FinTech QA Platform | [CI](https://github.com/blvxx/qa-engineering-labs/actions/runs/50115916621) | `f3026b42` | No changes under `fintech-qa-platform/` after this run; a new main workflow is also triggered by the latest README refresh. |
+| FinTech QA Platform | [Current-main CI](https://github.com/blvxx/qa-engineering-labs/actions/runs/50286194666) | `69837cd0` | Quality, Docker Compose smoke and UI E2E jobs all passed. |
 | DWH Data Quality | [CI](https://github.com/blvxx/qa-engineering-labs/actions/runs/47507967082) | `c1c6ce57` | No changes under `dwh-data-quality-testing/` after the run. |
 
 The last comparison checks the relevant child directory, not every file in the monorepo. The table deliberately names the commit tested and does not imply that these workflows ran on the latest root documentation commit.
