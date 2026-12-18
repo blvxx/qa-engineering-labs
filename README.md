@@ -38,6 +38,17 @@ This repository is the dedicated QA entry point. Selected projects, executable t
 | [DWH Data Quality & ETL Testing](./dwh-data-quality-testing) | Airflow DAG, PostgreSQL raw/staging/core/mart, Python/SQL DQ gates, retries and reconciliation | Dedicated PostgreSQL CI workflow; Airflow orchestration documented and runnable locally |
 | [Playwright QA Lab](https://github.com/blvxx/E2E-Automation) | Two independent browser apps: Todo QA and the Workboard SPA | 30 browser scenarios (20 Todo + 10 Workboard) and 20 documented manual cases |
 
+## Project inventory and test execution boundaries
+
+[Machine-readable QA project inventory](./qa-project-inventory.json) records each local lab's README, dedicated dependency file, workflow, runtime/services, test commands and scope boundaries. The [inventory validator](./scripts/validate_qa_inventory.py) checks that those paths and workflow triggers remain aligned and that documented test counts stay synchronized.
+
+Run the structural check from the repository root:
+
+```bash
+python scripts/validate_qa_inventory.py
+```
+
+This check does **not** install dependencies or execute every child suite. API, Booking, Checkout, FinTech and DWH each retain an independent environment and CI workflow; the separate cross-browser E2E repository remains a separately managed project.
 ## Data platform and ETL testing
 
 [Open DWH Data Quality & ETL Testing Platform](./dwh-data-quality-testing) — layered warehouse, Airflow orchestration, pre-promotion DQ gate, idempotent replay and mart reconciliation. Cube REST API and dbt remain clearly marked as design-only extensions.
