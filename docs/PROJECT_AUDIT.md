@@ -12,7 +12,7 @@ Each child project owns its own dependencies, setup instructions, services and C
 
 - `qa-project-inventory.json` maps each local lab to its directory, README, dependency file, workflow, runtime versions, services, test commands and scope boundary.
 - The separate E2E Automation repository is explicitly marked as supporting/external rather than being presented as a local child project.
-- `scripts/validate_qa_inventory.py` checks unique IDs and project paths, path containment, README/requirements/workflow existence, workflow ownership/path triggers, command declarations, data boundaries and synchronization of documented evidence summaries.
+- `scripts/validate_qa_inventory.py` checks unique IDs and project paths, path containment, README/requirements/workflow existence, workflow ownership/path triggers, command declarations, data boundaries and synchronization of documented evidence summaries. A standard-library regression suite also covers strict schema-version typing and symlink-loop handling; inventory CI runs these tests before the structural check.
 - [Inventory CI run](https://github.com/blvxx/qa-engineering-labs/actions/runs/50285990810) passed on commit `ed3303f0`. It validates metadata consistency only; it does not install dependencies or execute the child suites. The validator and manifest were unchanged in subsequent commits.
 
 ## Verified test evidence and boundaries
