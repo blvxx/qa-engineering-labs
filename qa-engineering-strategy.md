@@ -196,7 +196,7 @@ Coverage percentages are always named precisely. Statement coverage is not branc
 | [Booking API QA](./qa-cases/api-contract-negative/) | Requirement traceability, authorization, idempotency, booking invariants and statement-coverage gate |
 | [Checkout Regression](./qa-cases/checkout-regression/) | Revenue-critical UI path, calculations, promotion rules and duplicate-submit protection |
 | [FinTech QA Platform](./fintech-qa-platform/) | Cross-service state, PostgreSQL, ledger invariants, observability and controlled recovery |
-| [Playwright QA Lab](https://github.com/blvxx/playwright-qa-lab) | Browser regression, persistence, accessibility and manual test design |
+| [Playwright QA Lab](https://github.com/blvxx/E2E-Automation) | Browser regression, persistence, accessibility and manual test design |
 
 ## 12. Scope and limitations
 
