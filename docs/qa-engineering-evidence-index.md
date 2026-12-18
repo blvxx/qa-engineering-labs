@@ -8,6 +8,15 @@ I combine functional, regression, exploratory and API testing with Python/Playwr
 
 **[GitHub Profile](https://github.com/blvxx)** · [Main Engineering Portfolio](./README.md) · [Email](mailto:blvx8x@gmail.com) · [Telegram](https://t.me/blvlxx)
 
+## Lab inventory and reproducibility
+
+The [machine-readable project inventory](../qa-project-inventory.json) maps every local lab to its setup requirements, test commands, dedicated workflow, services and explicit scope. Validate repository structure and evidence-summary consistency with:
+
+```bash
+python scripts/validate_qa_inventory.py
+```
+
+The root inventory check is deliberately structural. It does not merge child environments or claim that all child test suites ran; consult each project's own workflow history for execution evidence.
 ## What I bring
 
 - **Test ownership:** requirement analysis, scope definition, test planning, risk prioritisation, traceability and release recommendations.
