@@ -97,7 +97,7 @@ A browser-based task tracker used for UI test design and accessibility regressio
 - Malformed local-storage recovery.
 - Two accessibility findings documented, fixed in the sample application and covered by regression tests.
 
-**Evidence:** [Repository](https://github.com/blvxx/E2E-Automation) · [Manual test cases](https://github.com/blvxx/E2E-Automation/blob/main/docs/test-cases.md) · [Execution report](https://github.com/blvxx/E2E-Automation/blob/main/docs/test-execution-report.md) · [Successful CI run — 28 Nov 2026](https://github.com/blvxx/E2E-Automation/actions/runs/46154202587)
+**Evidence:** [Repository](https://github.com/blvxx/E2E-Automation) · [Manual test cases](https://github.com/blvxx/E2E-Automation/blob/main/docs/test-cases.md) · [Execution report](https://github.com/blvxx/E2E-Automation/blob/main/docs/test-execution-report.md) · [Todo cross-browser workflow](https://github.com/blvxx/E2E-Automation/actions/workflows/playwright.yml) · [Workboard SPA workflow](https://github.com/blvxx/E2E-Automation/actions/workflows/taskboard-spa.yml)
 
 **Execution note:** the manual report records an isolated Chromium harness run. The report documents the local-file navigation restriction and storage shim; native browser persistence is separately exercised by the Playwright CI suite. It is not presented as a user-operated production test session.
 
