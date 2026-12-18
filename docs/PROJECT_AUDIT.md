@@ -23,7 +23,7 @@ Each child project owns its own dependencies, setup instructions, services and C
 | Booking API QA | [CI](https://github.com/blvxx/qa-engineering-labs/actions/runs/49512737140) | `bb0d216c` | No changes under `qa-cases/api-contract-negative/` after the run. |
 | Checkout Regression | [CI](https://github.com/blvxx/qa-engineering-labs/actions/runs/49512745508) | `41dedc28` | No changes under `qa-cases/checkout-regression/` after the run. |
 | FinTech QA Platform | [Current-main CI](https://github.com/blvxx/qa-engineering-labs/actions/runs/50286194666) | `69837cd0` | Quality, Docker Compose smoke and UI E2E jobs all passed. |
-| DWH Data Quality | [Current-main CI](https://github.com/blvxx/qa-engineering-labs/actions/runs/50286857087) | `0142c38d` | PostgreSQL pipeline, DQ gates and unit tests all passed. |
+| DWH Data Quality | [Current-main CI](https://github.com/blvxx/qa-engineering-labs/actions/runs/50287063224) | `2e9851a3` | PostgreSQL pipeline, DQ gates and unit tests all passed. |
 
 The last comparison checks the relevant child directory, not every file in the monorepo. The table deliberately names the commit tested and does not imply that these workflows ran on the latest root documentation commit.
 
