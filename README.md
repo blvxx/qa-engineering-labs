@@ -36,7 +36,7 @@ This repository is the dedicated QA entry point. Selected projects, executable t
 | [Checkout Regression](./qa-cases/checkout-regression) | Cart, pricing, promotions, stock boundaries and checkout UI | 24 Playwright scenarios |
 | [FinTech QA Platform](./fintech-qa-platform) | Payment/Ledger integration, PostgreSQL, invariants, observability and recovery | Successful CI across quality, integration smoke and UI E2E jobs |
 | [DWH Data Quality & ETL Testing](./dwh-data-quality-testing) | Airflow DAG, PostgreSQL raw/staging/core/mart, Python/SQL DQ gates, retries and reconciliation | Dedicated PostgreSQL CI workflow; Airflow orchestration documented and runnable locally |
-| [Playwright QA Lab](https://github.com/blvxx/E2E-Automation) | Browser regression, accessibility, persistence and manual test design | 11 E2E tests and 20 documented manual cases |
+| [Playwright QA Lab](https://github.com/blvxx/E2E-Automation) | Two independent browser apps: Todo QA and the Workboard SPA | 30 browser scenarios (20 Todo + 10 Workboard) and 20 documented manual cases |
 
 ## Data platform and ETL testing
 
