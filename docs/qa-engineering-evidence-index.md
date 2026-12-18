@@ -24,7 +24,7 @@ I combine functional, regression, exploratory and API testing with Python/Playwr
 | API automation | [Python API Automation](./api-automation/) — 62 tests; CI on Python 3.10 and 3.12 | REST CRUD, JSON Schema, positive/negative cases, pagination, timeouts, safe retry boundaries |
 | API quality / test design | [Booking API QA Sandbox](./qa-cases/api-contract-negative/) — 31 tests; 100% statement coverage for app.py and store.py | Risk-based coverage, authorization, idempotency, booking invariants, boundary validation and traceability |
 | Web checkout regression | [Checkout & Cart QA](./qa-cases/checkout-regression/) — 24 Playwright scenarios | Revenue-critical flows, calculations, promotions, stock limits, form validation and duplicate-submit protection |
-| UI automation + manual QA | [Playwright QA Lab](https://github.com/blvxx/E2E-Automation) — 11 E2E tests and 20 documented manual cases | Browser regression, accessibility checks, persistence, responsive smoke and defect documentation |
+| UI automation + manual QA | [Playwright QA Lab](https://github.com/blvxx/E2E-Automation) — 30 browser scenarios (20 Todo + 10 Workboard) and 20 documented manual cases | Browser regression, accessibility checks, persistence, responsive smoke and defect documentation |
 | Integration / system QA | [FinTech QA Platform](./fintech-qa-platform/) | API and service integration, PostgreSQL, Docker Compose, ledger invariants, browser flows and observability |
 
 ## Featured case studies
