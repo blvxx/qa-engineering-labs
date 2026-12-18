@@ -35,6 +35,7 @@ The root inventory check is deliberately structural. It does not merge child env
 | Web checkout regression | [Checkout & Cart QA](./qa-cases/checkout-regression/) — 24 Playwright scenarios | Revenue-critical flows, calculations, promotions, stock limits, form validation and duplicate-submit protection |
 | UI automation + manual QA | [Playwright QA Lab](https://github.com/blvxx/E2E-Automation) — 30 browser scenarios (20 Todo + 10 Workboard) and 20 documented manual cases | Browser regression, accessibility checks, persistence, responsive smoke and defect documentation |
 | Integration / system QA | [FinTech QA Platform](./fintech-qa-platform/) | API and service integration, PostgreSQL, Docker Compose, ledger invariants, browser flows and observability |
+| Warehouse / ETL quality | [DWH Data Quality & ETL Testing](./dwh-data-quality-testing/) | PostgreSQL raw/staging/core/mart, Airflow orchestration, pre-promotion DQ gates, retry-safe batches and mart reconciliation |
 
 ## Featured case studies
 
@@ -51,7 +52,7 @@ A reusable REST client and automated suite against the public JSONPlaceholder de
 - Retry policy verifies that transient read requests can retry while write requests are not automatically replayed.
 - Importable Postman collection and CI reporting.
 
-**Evidence:** [README and test plan](./api-automation/) · [Successful CI run — 24 Nov 2026](https://github.com/blvxx/qa-engineering-labs/actions/runs/45370801546)
+**Evidence:** [README and test plan](./api-automation/) · [Successful CI run — 15 Dec 2026](https://github.com/blvxx/qa-engineering-labs/actions/runs/49512840956)
 
 **Boundary:** JSONPlaceholder simulates writes; successful POST/PUT/PATCH/DELETE responses do not prove persistent server-side changes. The suite does not claim production authentication, database, load or security coverage.
 
@@ -69,7 +70,7 @@ A self-contained API and test suite for a fictional booking service.
 - Overlapping reservations, cancellation and idempotency replay.
 - Requirement-to-test traceability and hypothetical defect examples, clearly labelled as such.
 
-**Evidence:** [Project README](./qa-cases/api-contract-negative/) · [Test matrix](./qa-cases/api-contract-negative/test-matrix.md) · [Successful CI run — 24 Nov 2026](https://github.com/blvxx/qa-engineering-labs/actions/runs/45370801735)
+**Evidence:** [Project README](./qa-cases/api-contract-negative/) · [Test matrix](./qa-cases/api-contract-negative/test-matrix.md) · [Successful CI run — 15 Dec 2026](https://github.com/blvxx/qa-engineering-labs/actions/runs/49512737140)
 
 **Boundary:** the API uses an isolated in-memory store and simplified test-token authentication. It does not verify database transactions, distributed concurrency or a production identity provider. 100% statement coverage is not the same as 100% branch or requirements coverage.
 
@@ -89,7 +90,7 @@ A fictional storefront used to test a revenue-critical checkout workflow.
 - Responsive layout and accessible form labels.
 - CI retains JUnit results, traces and failure screenshots.
 
-**Evidence:** [Project README](./qa-cases/checkout-regression/) · [Test plan](./qa-cases/checkout-regression/test-plan.md) · [Test cases](./qa-cases/checkout-regression/test-cases.md) · [Successful CI run — 24 Nov 2026](https://github.com/blvxx/qa-engineering-labs/actions/runs/45370801852)
+**Evidence:** [Project README](./qa-cases/checkout-regression/) · [Test plan](./qa-cases/checkout-regression/test-plan.md) · [Test cases](./qa-cases/checkout-regression/test-cases.md) · [Successful CI run — 15 Dec 2026](https://github.com/blvxx/qa-engineering-labs/actions/runs/49512745508)
 
 **Boundary:** the storefront, product catalogue and order confirmation are simulated. No real payment gateway, inventory backend or shipping provider is connected.
 
@@ -122,9 +123,25 @@ A fictional payment and ledger sandbox used to exercise API and service-integrat
 - Docker Compose smoke checks and browser-level flows.
 - Observability and a guarded dependency-outage/recovery drill.
 
-**Evidence:** [Project overview](./fintech-qa-platform/overview.html) · [Source and setup](./fintech-qa-platform/) · [Successful CI run — 28 Nov 2026](https://github.com/blvxx/qa-engineering-labs/actions/runs/46150287622)
+**Evidence:** [Project overview](./fintech-qa-platform/overview.html) · [Source and setup](./fintech-qa-platform/) · [Current-main CI — all three jobs passed, 18 Dec 2026](https://github.com/blvxx/qa-engineering-labs/actions/runs/50286194666)
 
 **Boundary:** payment providers and business transactions are simulated. This is a QA sandbox, not a deployed financial product or production certification.
+
+### 6. DWH Data Quality & ETL Testing
+
+**Stack:** Python · pytest · PostgreSQL · SQL · Airflow · Docker Compose · GitHub Actions
+
+A reproducible mini warehouse built with synthetic invoice batches to demonstrate data-quality control across layered transformations.
+
+- Raw, staging, core and mart schemas with source batch and row lineage.
+- Airflow DAG with pre-promotion validation, retries and final reconciliation gate.
+- Deterministic batch identity for safe task replay.
+- DQ rules for row counts, invoice-key uniqueness, required identifiers/dates, positive amounts, allow-listed currency/status values, core uniqueness and mart/core reconciliation.
+- PostgreSQL pipeline, compile checks and unit tests in the dedicated CI workflow.
+
+**Evidence:** [Project README](./dwh-data-quality-testing/) · [Test scenarios](./dwh-data-quality-testing/docs/test-scenarios.md) · [Successful PostgreSQL CI run — 5 Dec 2026](https://github.com/blvxx/qa-engineering-labs/actions/runs/47507967082) · [Current DWH workflow history](https://github.com/blvxx/qa-engineering-labs/actions/workflows/dwh-quality.yml)
+
+**Boundary:** synthetic data only; one PostgreSQL instance represents logical warehouse layers. Cube REST API and dbt remain design-only extensions; this is not an MPP benchmark or production CDC platform.
 
 ## Mobile, Android TV and Smart TV testing
 
