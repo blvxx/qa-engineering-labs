@@ -48,7 +48,7 @@ Run the structural check from the repository root:
 python scripts/validate_qa_inventory.py
 ```
 
-This check does **not** install dependencies or execute every child suite. API, Booking, Checkout, FinTech and DWH each retain an independent environment and CI workflow; the separate cross-browser E2E repository remains a separately managed project.
+The check is enforced by the [QA inventory CI workflow](./.github/workflows/qa-inventory.yml). It does **not** install dependencies or execute every child suite. API, Booking, Checkout, FinTech and DWH each retain an independent environment and CI workflow; the separate cross-browser E2E repository remains a separately managed project.
 ## Data platform and ETL testing
 
 [Open DWH Data Quality & ETL Testing Platform](./dwh-data-quality-testing) — layered warehouse, Airflow orchestration, pre-promotion DQ gate, idempotent replay and mart reconciliation. Cube REST API and dbt remain clearly marked as design-only extensions.
@@ -91,6 +91,8 @@ These are implemented portfolio sandboxes and commercial solution concepts, not 
 - [API Automation — 62 tests](https://github.com/blvxx/qa-engineering-labs/actions/workflows/api-automation.yml)
 - [Booking API — 31 tests](https://github.com/blvxx/qa-engineering-labs/actions/workflows/qa-booking-api.yml)
 - [Checkout Regression — 24 scenarios](https://github.com/blvxx/qa-engineering-labs/actions/workflows/qa-checkout-regression.yml)
+- [DWH Data Quality — PostgreSQL pipeline and unit tests](https://github.com/blvxx/qa-engineering-labs/actions/workflows/dwh-quality.yml)
+- [QA project inventory integrity — structure and evidence consistency](https://github.com/blvxx/qa-engineering-labs/actions/workflows/qa-inventory.yml)
 - [FinTech QA Platform](https://github.com/blvxx/qa-engineering-labs/actions/workflows/fintech-qa-platform.yml)
 - [Playwright Todo — 20 scenarios across Chromium, Firefox and WebKit](https://github.com/blvxx/E2E-Automation/actions/workflows/playwright.yml)
 - [Workboard SPA — 10 scenarios across Chromium, Firefox and WebKit](https://github.com/blvxx/E2E-Automation/actions/workflows/taskboard-spa.yml)
