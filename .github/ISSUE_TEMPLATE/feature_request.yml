@@ -1,0 +1,30 @@
+name: Feature request
+description: Propose a QA capability or test-coverage improvement.
+title: "[FEATURE] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: lab
+    attributes:
+      label: Affected lab
+      options:
+        - Python API Automation
+        - Booking API QA
+        - Checkout Regression
+        - FinTech QA Platform
+        - DWH Data Quality & ETL
+        - Shared inventory / CI
+    validations:
+      required: true
+  - type: textarea
+    id: risk
+    attributes:
+      label: Requirement and risk to cover
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria and evidence
+    validations:
+      required: true

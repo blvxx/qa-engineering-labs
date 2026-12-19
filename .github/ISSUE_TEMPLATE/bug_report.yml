@@ -1,0 +1,37 @@
+name: Bug report
+description: Report a reproducible test, API, browser or data-quality defect.
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: lab
+    attributes:
+      label: Affected lab
+      options:
+        - Python API Automation
+        - Booking API QA
+        - Checkout Regression
+        - FinTech QA Platform
+        - DWH Data Quality & ETL
+        - Shared inventory / CI
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction steps and test data
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Failure output or report
+      description: Redact secrets and personal/payment data.
+    validations:
+      required: false
