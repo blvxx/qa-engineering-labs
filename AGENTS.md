@@ -20,6 +20,8 @@ Read root README.md, qa-project-inventory.json and qa-engineering-strategy.md. T
 - Use synthetic fixtures; never commit real tokens, payment data, personal data or client environments.
 - For payment/ledger workflows, test invariants (idempotency, balanced entries, atomicity, authorization), not only HTTP status.
 - For DWH tests, preserve source-to-mart provenance, data-quality gate ordering, replay/idempotency and reconciliation semantics.
+- API live tests must stay opt-in and excluded from the deterministic default suite; ordinary CI must not depend on the public JSONPlaceholder service.
+- DWH PostgreSQL integration tests must use an explicitly disposable database; keep source preflight and the fail-closed pre-promotion quality gate intact.
 - Do not claim physical mobile/TV testing unless device/build/OS results are documented.
 - Avoid brittle selectors and non-deterministic browser tests; retain traces/screenshots as CI artifacts where appropriate.
 - Every known defect should have a reproducible case and regression test where automation is practical.

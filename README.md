@@ -31,11 +31,11 @@ This repository is the dedicated QA entry point. Selected projects, executable t
 
 | Project | Scope | Evidence |
 |---|---|---|
-| [Python API Automation](./api-automation) | REST client, pytest, schemas, negative cases, pagination and retry boundaries | 62 tests; successful CI matrix on Python 3.10 and 3.12 |
+| [Python API Automation](./api-automation) | REST client, pytest, schemas, negative cases, pagination and retry boundaries | 40 deterministic + 27 opt-in live tests; Python 3.10 and 3.12 CI passed |
 | [Booking API QA](./qa-cases/api-contract-negative) | Contract testing, validation, authorization, idempotency and state transitions | 31 tests; 100% statement coverage for the named `app.py` and `store.py` modules |
 | [Checkout Regression](./qa-cases/checkout-regression) | Cart, pricing, promotions, stock boundaries and checkout UI | 24 Playwright scenarios |
 | [FinTech QA Platform](./fintech-qa-platform) | Payment/Ledger integration, PostgreSQL, invariants, observability and recovery | Successful CI across quality, integration smoke and UI E2E jobs |
-| [DWH Data Quality & ETL Testing](./dwh-data-quality-testing) | Airflow DAG, PostgreSQL raw/staging/core/mart, Python/SQL DQ gates, retries and reconciliation | Dedicated PostgreSQL CI workflow; Airflow orchestration documented and runnable locally |
+| [DWH Data Quality & ETL Testing](./dwh-data-quality-testing) | Airflow DAG, PostgreSQL raw/staging/core/mart, Python/SQL DQ gates, retries and reconciliation | 14 deterministic + 1 PostgreSQL integration test passed |
 | [Playwright QA Lab](https://github.com/blvxx/E2E-Automation) | Two independent browser apps: Todo QA and the Workboard SPA | 30 browser scenarios (20 Todo + 10 Workboard) and 20 documented manual cases |
 
 ## Project inventory and test execution boundaries
@@ -88,10 +88,10 @@ These are implemented portfolio sandboxes and commercial solution concepts, not 
 
 ## CI evidence
 
-- [API Automation — 62 tests](https://github.com/blvxx/qa-engineering-labs/actions/workflows/api-automation.yml)
+- [API Automation — 40 deterministic tests passed; 27 live tests opt-in](https://github.com/blvxx/qa-engineering-labs/actions/runs/50456014387)
 - [Booking API — 31 tests](https://github.com/blvxx/qa-engineering-labs/actions/workflows/qa-booking-api.yml)
 - [Checkout Regression — 24 scenarios](https://github.com/blvxx/qa-engineering-labs/actions/workflows/qa-checkout-regression.yml)
-- [DWH Data Quality — PostgreSQL pipeline and unit tests](https://github.com/blvxx/qa-engineering-labs/actions/workflows/dwh-quality.yml)
+- [DWH Data Quality — 14 deterministic + 1 PostgreSQL integration test passed](https://github.com/blvxx/qa-engineering-labs/actions/runs/50456044786)
 - [QA project inventory integrity — structure and evidence consistency](https://github.com/blvxx/qa-engineering-labs/actions/workflows/qa-inventory.yml)
 - [FinTech QA Platform](https://github.com/blvxx/qa-engineering-labs/actions/workflows/fintech-qa-platform.yml)
 - [Playwright Todo — 20 scenarios across Chromium, Firefox and WebKit](https://github.com/blvxx/E2E-Automation/actions/workflows/playwright.yml)

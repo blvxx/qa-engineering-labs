@@ -24,7 +24,7 @@ flowchart LR
 - Staging: typed, normalised records.
 - Core: current invoice entities.
 - Mart: daily aggregates by currency and status.
-- DQ: row counts, uniqueness, required fields, domain values and aggregate reconciliation.
+- DQ: selected-batch row counts, uniqueness, required values, typed-field preflight, domain values and mart reconciliation by aggregate group.
 
 ## Implemented
 
@@ -32,7 +32,8 @@ flowchart LR
 - Python ingestion and SQL transformations.
 - Airflow DAG with pre-promotion validation, retries and a final reconciliation gate.
 - Deterministic batch ID for safe task retry/replay.
-- Unit tests for duplicate keys, missing fields, invalid amounts and domain values.
+- 14 deterministic Python tests for duplicate keys, required fields, ISO date/timestamp parsing, finite decimal precision, domain values and source/target count reconciliation.
+- One PostgreSQL integration test that runs the clean synthetic source through Raw → Staging → Core → Mart, checks the count and total (`8` rows; `403250.00`), then injects a bad currency and verifies DQ-005 blocks Core promotion with a row-level diagnostic.
 - GitHub Actions workflow against PostgreSQL.
 - Synthetic source data and documented negative cases.
 
@@ -63,6 +64,15 @@ pip install -r requirements.txt
 PYTHONPATH=src pytest -q
 ~~~
 
+The default test command is deterministic and does not connect to PostgreSQL. To run the end-to-end DWH scenario, use a fresh, disposable warehouse. The integration case writes synthetic rows and rebuilds the staging and Mart tables:
+
+~~~bash
+docker compose up -d warehouse
+docker compose run --rm pipeline sh -c "pip install --no-cache-dir -r requirements.txt && pytest -m integration -q"
+~~~
+
+CI runs the same integration case against an ephemeral PostgreSQL 16 service. The test deliberately mutates one synthetic staging row (`currency='BTC'`) to prove that the gate records DQ-005 and stops before promotion.
+
 ## Quality rules
 
 | Rule | Check | Expected |
@@ -70,22 +80,33 @@ PYTHONPATH=src pytest -q
 | DQ-001 | Raw/staging row counts | Equal for selected batch |
 | DQ-002 | Staging invoice-key uniqueness | Duplicates block core promotion |
 | DQ-003 | Required identifiers/dates | No NULL/blank required values |
-| DQ-004 | Amount | Greater than zero |
-| DQ-005 | Currency/status | Allow-listed values |
+| DQ-004 | Amount | Positive value representable as `NUMERIC(18,2)` without rounding |
+| DQ-005 | Currency/status | Non-null and allow-listed values |
 | DQ-006 | Core uniqueness | One row per invoice ID |
-| DQ-007 | Mart/core reconciliation | Counts and totals match |
+| DQ-007 | Mart/core reconciliation | Counts, totals and each date/currency/status group match |
 | DQ-008 | Idempotency | Reprocessing does not duplicate core keys |
 
-See [test scenarios](docs/test-scenarios.md), [source-to-target mapping](docs/source-to-target.md), [Airflow recovery notes](docs/airflow-recovery.md) and [Cube extension design](docs/olap-cube-extension.md).
+## Test evidence and risk rationale
+
+| Check | Risk detected | Why it matters |
+|---|---|---|
+| Schema / required fields | Missing identifiers, dates or source timestamps | Prevents unusable records from reaching the current-state model |
+| Type conversion | Invalid ISO date/timestamp or malformed amount | Catches conversion failures and silent numeric rounding before promotion |
+| Uniqueness | Duplicate invoice keys in the batch | Prevents ambiguous current-record selection |
+| Domain and business limits | Unknown status/currency, non-positive or over-precision amount | Blocks invalid business facts from polluting Core and Mart |
+| Reconciliation | Lost/extra rows or altered grouped totals | Detects incomplete loads and aggregates that cancel out at grand-total level |
+| Fail-closed gate | Invalid staging row reaches Core | Keeps a bad transient pipeline run from contaminating downstream outputs |
+
+See [test plan](docs/test-plan.md), [test scenarios](docs/test-scenarios.md), [source-to-target mapping](docs/source-to-target.md), [Airflow recovery notes](docs/airflow-recovery.md) and [Cube extension design](docs/olap-cube-extension.md).
 
 
 ## Verified CI evidence
 
-[Current-main DWH Data Quality CI — 18 December 2026](https://github.com/blvxx/qa-engineering-labs/actions/runs/50287063224). The workflow compiled the source and DAG, ran the PostgreSQL pipeline and quality gates against PostgreSQL 16, and completed the Python unit tests.
+**Verified code revision:** `3c4ed81c` — [DWH Data Quality CI run 50456044786](https://github.com/blvxx/qa-engineering-labs/actions/runs/50456044786). The workflow compiled source and DAG code, ran PostgreSQL 16 pipeline gates, passed 14 deterministic tests and passed one PostgreSQL integration test covering grouped reconciliation and a fail-closed DQ-005 promotion gate. [Workflow history](https://github.com/blvxx/qa-engineering-labs/actions/workflows/dwh-quality.yml). Check the linked workflow for the actual status of each revision.
 
 ## Limitations
 
-Synthetic data only; one PostgreSQL instance represents logical DWH layers; teaching-scale batch, not an MPP benchmark. The date-slice replay demonstrates orchestration parameters, not a production CDC strategy. Cube and dbt are design-only future extensions. Demo credentials must never be reused in production.
+Synthetic data only; one PostgreSQL instance represents logical DWH layers; teaching-scale batch, not an MPP benchmark. There is no customer dimension, so customer foreign-key integrity is not modeled; required customer identifiers are checked instead. The date-slice replay demonstrates orchestration parameters, not a production CDC strategy. Cube and dbt are design-only future extensions. Demo credentials must never be reused in production.
 
 
 The PostgreSQL integration and unit-test workflow is defined in [.github/workflows/dwh-quality.yml](../.github/workflows/dwh-quality.yml).

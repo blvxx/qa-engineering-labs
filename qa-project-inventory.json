@@ -23,11 +23,12 @@
       "services": [],
       "test_commands": [
         "python -m pip install -r requirements-dev.txt",
-        "ruff check api_client.py tests/",
+        "ruff check api_client.py api_contract.py tests/",
         "pytest -m unit -ra",
-        "pytest -ra --junitxml=reports/junit.xml --alluredir=allure-results"
+        "pytest -ra --junitxml=reports/junit.xml --alluredir=allure-results",
+        "pytest -m live -ra --junitxml=reports/live-api-junit.xml (opt-in; external network)"
       ],
-      "evidence_summary": "62 tests",
+      "evidence_summary": "40 deterministic + 27 opt-in live tests",
       "scope": "JSONPlaceholder demo API plus isolated client tests and deterministic local HTTP fault injection; not a production API."
     },
     {
@@ -114,9 +115,10 @@
         "python -m pip install -r requirements.txt",
         "python -m compileall -q src dags tests",
         "python src/pipeline.py",
-        "pytest -q"
+        "pytest -q (deterministic; no database required)",
+        "pytest -m integration -q (fresh disposable PostgreSQL only)"
       ],
-      "evidence_summary": null,
+      "evidence_summary": "14 deterministic + 1 PostgreSQL integration test",
       "scope": "Layered warehouse pipeline with PostgreSQL quality gates; Airflow is a separately documented local orchestration layer."
     }
   ],

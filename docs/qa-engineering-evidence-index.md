@@ -30,12 +30,12 @@ The root inventory check is deliberately structural. It does not merge child env
 
 | Area | Evidence | What it demonstrates |
 |---|---|---|
-| API automation | [Python API Automation](./api-automation/) — 62 tests; CI on Python 3.10 and 3.12 | REST CRUD, JSON Schema, positive/negative cases, pagination, timeouts, safe retry boundaries |
+| API automation | [Python API Automation](./api-automation/) — 40 deterministic + 27 opt-in live tests; CI on Python 3.10 and 3.12 | REST CRUD, JSON Schema, positive/negative cases, pagination, timeouts, safe retry boundaries |
 | API quality / test design | [Booking API QA Sandbox](./qa-cases/api-contract-negative/) — 31 tests; 100% statement coverage for app.py and store.py | Risk-based coverage, authorization, idempotency, booking invariants, boundary validation and traceability |
 | Web checkout regression | [Checkout & Cart QA](./qa-cases/checkout-regression/) — 24 Playwright scenarios | Revenue-critical flows, calculations, promotions, stock limits, form validation and duplicate-submit protection |
 | UI automation + manual QA | [Playwright QA Lab](https://github.com/blvxx/E2E-Automation) — 30 browser scenarios (20 Todo + 10 Workboard) and 20 documented manual cases | Browser regression, accessibility checks, persistence, responsive smoke and defect documentation |
 | Integration / system QA | [FinTech QA Platform](./fintech-qa-platform/) | API and service integration, PostgreSQL, Docker Compose, ledger invariants, browser flows and observability |
-| Warehouse / ETL quality | [DWH Data Quality & ETL Testing](./dwh-data-quality-testing/) | PostgreSQL raw/staging/core/mart, Airflow orchestration, pre-promotion DQ gates, retry-safe batches and mart reconciliation |
+| Warehouse / ETL quality | [DWH Data Quality & ETL Testing](./dwh-data-quality-testing/) — 14 deterministic + 1 PostgreSQL integration test | PostgreSQL raw/staging/core/mart, Airflow orchestration, pre-promotion DQ gates, retry-safe batches and mart reconciliation |
 
 ## Featured case studies
 
@@ -52,7 +52,9 @@ A reusable REST client and automated suite against the public JSONPlaceholder de
 - Retry policy verifies that transient read requests can retry while write requests are not automatically replayed.
 - Importable Postman collection and CI reporting.
 
-**Evidence:** [README and test plan](./api-automation/) · [Successful CI run — 15 Dec 2026](https://github.com/blvxx/qa-engineering-labs/actions/runs/49512840956)
+**Evidence:** [README and test plan](./api-automation/) · [Verified deterministic CI — Python 3.10 and 3.12, run 50456014387](https://github.com/blvxx/qa-engineering-labs/actions/runs/50456014387)
+
+**Current split:** 40 deterministic tests pass in the default suite; 27 live JSONPlaceholder checks are opt-in and were not executed by that deterministic run. The separate unit marker covers 26 tests.
 
 **Boundary:** JSONPlaceholder simulates writes; successful POST/PUT/PATCH/DELETE responses do not prove persistent server-side changes. The suite does not claim production authentication, database, load or security coverage.
 
@@ -139,7 +141,9 @@ A reproducible mini warehouse built with synthetic invoice batches to demonstrat
 - DQ rules for row counts, invoice-key uniqueness, required identifiers/dates, positive amounts, allow-listed currency/status values, core uniqueness and mart/core reconciliation.
 - PostgreSQL pipeline, compile checks and unit tests in the dedicated CI workflow.
 
-**Evidence:** [Project README](./dwh-data-quality-testing/) · [Test scenarios](./dwh-data-quality-testing/docs/test-scenarios.md) · [Current-main PostgreSQL CI — 18 Dec 2026](https://github.com/blvxx/qa-engineering-labs/actions/runs/50287063224) · [Current DWH workflow history](https://github.com/blvxx/qa-engineering-labs/actions/workflows/dwh-quality.yml)
+**Evidence:** [Project README](./dwh-data-quality-testing/) · [Test plan](./dwh-data-quality-testing/docs/test-plan.md) · [Test scenarios](./dwh-data-quality-testing/docs/test-scenarios.md) · [Source-to-target mapping](./dwh-data-quality-testing/docs/source-to-target.md) · [PostgreSQL CI run 50456044786](https://github.com/blvxx/qa-engineering-labs/actions/runs/50456044786)
+
+**Current result:** 14 deterministic tests and one PostgreSQL integration test passed. The integration case exercises Raw → Staging → Core → Mart, checks group-level totals and verifies that DQ-005 blocks Core promotion when a synthetic staging row contains an unsupported currency.
 
 **Boundary:** synthetic data only; one PostgreSQL instance represents logical warehouse layers. Cube REST API and dbt remain design-only extensions; this is not an MPP benchmark or production CDC platform.
 

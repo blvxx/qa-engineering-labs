@@ -175,9 +175,9 @@ Check the Actions tab for the actual result of each run; workflow configuration 
 
 ### Previous CI evidence
 
-The previously reviewed run on **23 November 2026** completed successfully on Python **3.10 and 3.12**, before the deterministic/live test split. Its 62-test result is historical evidence for that revision; the new split and response-contract checks should be verified by the next workflow run.
+**Verified code revision:** `4b38103d` — [API Automation run 50456014387](https://github.com/blvxx/qa-engineering-labs/actions/runs/50456014387). Both Python 3.10 and 3.12 jobs passed. The ordinary deterministic suite passed 40 tests; the isolated unit subset passed 26 tests. A further 27 external JSONPlaceholder tests are marked `live`, excluded from normal runs and were not part of this CI run. They can be selected locally with `pytest -m live` or by manually dispatching the workflow with `run_live_api=true`.
 
-[Open the successful CI run](https://github.com/blvxx/portfolio/actions/runs/45102695248) · [Python 3.10 report bundle](https://github.com/blvxx/portfolio/actions/runs/45102695248/artifacts/14786485505) · [Python 3.12 report bundle](https://github.com/blvxx/portfolio/actions/runs/45102695248/artifacts/14785513694)
+The 40 deterministic tests include local HTTP contract/fault-injection checks and do not require the external demo service. The live group is external-service evidence only; it is not a production API certification.
 
 ## Project structure
 
