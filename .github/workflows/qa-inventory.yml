@@ -8,6 +8,11 @@ on:
       - "scripts/validate_qa_inventory.py"
       - "tests/**"
       - ".github/workflows/qa-inventory.yml"
+      - "AGENTS.md"
+      - "CONTRIBUTING.md"
+      - "SECURITY.md"
+      - ".github/**"
+      - "docs/**"
       - "README.md"
       - "docs/qa-engineering-evidence-index.md"
   pull_request:
@@ -16,6 +21,11 @@ on:
       - "scripts/validate_qa_inventory.py"
       - "tests/**"
       - ".github/workflows/qa-inventory.yml"
+      - "AGENTS.md"
+      - "CONTRIBUTING.md"
+      - "SECURITY.md"
+      - ".github/**"
+      - "docs/**"
       - "README.md"
       - "docs/qa-engineering-evidence-index.md"
   workflow_dispatch:
