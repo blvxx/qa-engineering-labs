@@ -46,7 +46,19 @@ jobs:
         run: python -m compileall -q src dags tests
       - name: Run PostgreSQL DWH pipeline and quality gates
         run: python src/pipeline.py
+      - name: Prepare machine-readable test reports
+        run: mkdir -p reports
       - name: Run unit tests
-        run: pytest -q
+        run: pytest -q --junitxml=reports/dwh-unit-junit.xml
       - name: Verify ETL success and fail-closed data quality gate
-        run: pytest -m integration -q
+        run: pytest -m integration -q --junitxml=reports/dwh-integration-junit.xml
+      - name: Upload DWH test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dwh-data-quality-junit
+          path: |
+            dwh-data-quality-testing/reports/dwh-unit-junit.xml
+            dwh-data-quality-testing/reports/dwh-integration-junit.xml
+          if-no-files-found: warn
+          retention-days: 14
