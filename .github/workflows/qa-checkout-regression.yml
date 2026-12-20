@@ -10,9 +10,13 @@ on:
       - ".github/workflows/qa-checkout-regression.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   browser-regression:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
