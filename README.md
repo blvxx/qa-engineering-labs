@@ -88,12 +88,12 @@ These are implemented portfolio sandboxes and commercial solution concepts, not 
 
 ## CI evidence
 
-- [API Automation — 40 deterministic tests passed; 27 live tests opt-in](https://github.com/blvxx/qa-engineering-labs/actions/runs/50456014387)
-- [Booking API — 31 tests](https://github.com/blvxx/qa-engineering-labs/actions/workflows/qa-booking-api.yml)
-- [Checkout Regression — 24 scenarios](https://github.com/blvxx/qa-engineering-labs/actions/workflows/qa-checkout-regression.yml)
-- [DWH Data Quality — 14 deterministic + 1 PostgreSQL integration test passed](https://github.com/blvxx/qa-engineering-labs/actions/runs/50456044786)
-- [QA project inventory integrity — structure and evidence consistency](https://github.com/blvxx/qa-engineering-labs/actions/workflows/qa-inventory.yml)
-- [FinTech QA Platform](https://github.com/blvxx/qa-engineering-labs/actions/workflows/fintech-qa-platform.yml)
+- [API Automation — 40 deterministic tests passed on Python 3.10 and 3.12; live checks skipped](https://github.com/blvxx/qa-engineering-labs/actions/runs/50627474166)
+- [Booking API — 31 tests, 100% statement coverage on app.py and store.py](https://github.com/blvxx/qa-engineering-labs/actions/runs/50627474045)
+- [Checkout Regression — 24 Playwright scenarios](https://github.com/blvxx/qa-engineering-labs/actions/runs/50627473985)
+- [DWH Data Quality — 14 deterministic + 1 PostgreSQL integration test passed on unchanged DWH paths](https://github.com/blvxx/qa-engineering-labs/actions/runs/50516137570)
+- [QA project inventory integrity — current-main commit 2a3f254, structure and evidence consistency](https://github.com/blvxx/qa-engineering-labs/actions/runs/50627474054)
+- [FinTech QA Platform — 18 API tests, 2 UI E2E tests, Compose smoke and recovery drill](https://github.com/blvxx/qa-engineering-labs/actions/runs/50627474064)
 - [Playwright Todo — 20 scenarios across Chromium, Firefox and WebKit](https://github.com/blvxx/E2E-Automation/actions/workflows/playwright.yml)
 - [Workboard SPA — 10 scenarios across Chromium, Firefox and WebKit](https://github.com/blvxx/E2E-Automation/actions/workflows/taskboard-spa.yml)
 

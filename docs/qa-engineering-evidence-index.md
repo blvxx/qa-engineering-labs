@@ -16,7 +16,7 @@ The [machine-readable project inventory](../qa-project-inventory.json) maps ever
 python scripts/validate_qa_inventory.py
 ```
 
-The root inventory check is deliberately structural. It does not merge child environments or claim that all child test suites ran; consult each project's own workflow history for execution evidence.
+The root inventory check is deliberately structural. It does not merge child environments or claim that all child test suites ran; consult each project's own workflow history for execution evidence. The inventory validator passed on current main commit 2a3f254 (20 December 2026): [run 50627474054](https://github.com/blvxx/qa-engineering-labs/actions/runs/50627474054).
 ## What I bring
 
 - **Test ownership:** requirement analysis, scope definition, test planning, risk prioritisation, traceability and release recommendations.
@@ -52,9 +52,9 @@ A reusable REST client and automated suite against the public JSONPlaceholder de
 - Retry policy verifies that transient read requests can retry while write requests are not automatically replayed.
 - Importable Postman collection and CI reporting.
 
-**Evidence:** [README and test plan](./api-automation/) · [Verified deterministic CI — Python 3.10 and 3.12, run 50456014387](https://github.com/blvxx/qa-engineering-labs/actions/runs/50456014387)
+**Evidence:** [README and test plan](./api-automation/) · [Current-main deterministic CI — 40 tests on Python 3.10 and 3.12, run 50627474166](https://github.com/blvxx/qa-engineering-labs/actions/runs/50627474166)
 
-**Current split:** 40 deterministic tests pass in the default suite; 27 live JSONPlaceholder checks are opt-in and were not executed by that deterministic run. The separate unit marker covers 26 tests.
+**Current split:** 40 deterministic tests pass in each default Python 3.10 and 3.12 job on commit 2a3f254; the 27 live JSONPlaceholder checks remain opt-in and were skipped. The separate unit marker covers 26 tests.
 
 **Boundary:** JSONPlaceholder simulates writes; successful POST/PUT/PATCH/DELETE responses do not prove persistent server-side changes. The suite does not claim production authentication, database, load or security coverage.
 
@@ -72,7 +72,7 @@ A self-contained API and test suite for a fictional booking service.
 - Overlapping reservations, cancellation and idempotency replay.
 - Requirement-to-test traceability and hypothetical defect examples, clearly labelled as such.
 
-**Evidence:** [Project README](./qa-cases/api-contract-negative/) · [Test matrix](./qa-cases/api-contract-negative/test-matrix.md) · [Successful CI run — 15 Dec 2026](https://github.com/blvxx/qa-engineering-labs/actions/runs/49512737140)
+**Evidence:** [Project README](./qa-cases/api-contract-negative/) · [Test matrix](./qa-cases/api-contract-negative/test-matrix.md) · [Current-main CI — 31 tests, 100% statement coverage for app.py and store.py, run 50627474045](https://github.com/blvxx/qa-engineering-labs/actions/runs/50627474045)
 
 **Boundary:** the API uses an isolated in-memory store and simplified test-token authentication. It does not verify database transactions, distributed concurrency or a production identity provider. 100% statement coverage is not the same as 100% branch or requirements coverage.
 
@@ -92,7 +92,7 @@ A fictional storefront used to test a revenue-critical checkout workflow.
 - Responsive layout and accessible form labels.
 - CI retains JUnit results, traces and failure screenshots.
 
-**Evidence:** [Project README](./qa-cases/checkout-regression/) · [Test plan](./qa-cases/checkout-regression/test-plan.md) · [Test cases](./qa-cases/checkout-regression/test-cases.md) · [Successful CI run — 15 Dec 2026](https://github.com/blvxx/qa-engineering-labs/actions/runs/49512745508)
+**Evidence:** [Project README](./qa-cases/checkout-regression/) · [Test plan](./qa-cases/checkout-regression/test-plan.md) · [Test cases](./qa-cases/checkout-regression/test-cases.md) · [Current-main CI — 24 Playwright tests, run 50627473985](https://github.com/blvxx/qa-engineering-labs/actions/runs/50627473985)
 
 **Boundary:** the storefront, product catalogue and order confirmation are simulated. No real payment gateway, inventory backend or shipping provider is connected.
 
@@ -125,7 +125,7 @@ A fictional payment and ledger sandbox used to exercise API and service-integrat
 - Docker Compose smoke checks and browser-level flows.
 - Observability and a guarded dependency-outage/recovery drill.
 
-**Evidence:** [Project overview](./fintech-qa-platform/overview.html) · [Source and setup](./fintech-qa-platform/) · [Current-main CI — all three jobs passed, 18 Dec 2026](https://github.com/blvxx/qa-engineering-labs/actions/runs/50286194666)
+**Evidence:** [Project overview](./fintech-qa-platform/overview.html) · [Source and setup](./fintech-qa-platform/) · [Current-main CI — 18 API tests, 2 UI E2E tests, Compose smoke and incident recovery drill passed, run 50627474064](https://github.com/blvxx/qa-engineering-labs/actions/runs/50627474064)
 
 **Boundary:** payment providers and business transactions are simulated. This is a QA sandbox, not a deployed financial product or production certification.
 
@@ -141,7 +141,7 @@ A reproducible mini warehouse built with synthetic invoice batches to demonstrat
 - DQ rules for row counts, invoice-key uniqueness, required identifiers/dates, positive amounts, allow-listed currency/status values, core uniqueness and mart/core reconciliation.
 - PostgreSQL pipeline, compile checks and unit tests in the dedicated CI workflow.
 
-**Evidence:** [Project README](./dwh-data-quality-testing/) · [Test plan](./dwh-data-quality-testing/docs/test-plan.md) · [Test scenarios](./dwh-data-quality-testing/docs/test-scenarios.md) · [Source-to-target mapping](./dwh-data-quality-testing/docs/source-to-target.md) · [PostgreSQL CI run 50456044786](https://github.com/blvxx/qa-engineering-labs/actions/runs/50456044786)
+**Evidence:** [Project README](./dwh-data-quality-testing/) · [Test plan](./dwh-data-quality-testing/docs/test-plan.md) · [Test scenarios](./dwh-data-quality-testing/docs/test-scenarios.md) · [Source-to-target mapping](./dwh-data-quality-testing/docs/source-to-target.md) · [Latest DWH CI run 50516137570 — 14 deterministic + 1 PostgreSQL integration test](https://github.com/blvxx/qa-engineering-labs/actions/runs/50516137570)
 
 **Current result:** 14 deterministic tests and one PostgreSQL integration test passed. The integration case exercises Raw → Staging → Core → Mart, checks group-level totals and verifies that DQ-005 blocks Core promotion when a synthetic staging row contains an unsupported currency.
 
