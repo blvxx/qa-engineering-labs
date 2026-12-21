@@ -22,8 +22,8 @@ jobs:
       run:
         working-directory: fintech-qa-platform
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -47,21 +47,21 @@ jobs:
             --data-classification synthetic
       - name: Upload CSV reconciliation evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: fintech-export-reconciliation-demo
           path: fintech-qa-platform/reports/export-reconciliation/
           if-no-files-found: ignore
       - name: Upload webhook reconciliation evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: fintech-webhook-reconciliation-demo
           path: fintech-qa-platform/reports/webhook-reconciliation-demo/
           if-no-files-found: ignore
       - name: Upload JUnit report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: fintech-qa-platform-junit
           path: fintech-qa-platform/reports/junit.xml
@@ -71,7 +71,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build and start services
         run: docker compose -f fintech-qa-platform/docker-compose.yml up --build -d
       - name: Verify payment-to-ledger flow
@@ -157,7 +157,7 @@ jobs:
 
       - name: Upload operational drill evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: fintech-operational-drill-evidence
           path: fintech-qa-platform/reports/incident-drill.json
@@ -170,14 +170,14 @@ jobs:
       run:
         working-directory: fintech-qa-platform
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: fintech-qa-platform/requirements.txt
       - name: Restore Allure trend history
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: fintech-qa-platform/allure-history
           key: allure-history-${{ github.ref_name }}-${{ github.run_id }}
@@ -240,13 +240,13 @@ jobs:
           PY
       - name: Save Allure trend history
         if: always() && hashFiles('fintech-qa-platform/allure-history/**') != ''
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: fintech-qa-platform/allure-history
           key: allure-history-${{ github.ref_name }}-${{ github.run_id }}
       - name: Upload Allure report, results and screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: fintech-qa-platform-allure
           path: |
