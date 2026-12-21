@@ -34,7 +34,7 @@ This repository is the dedicated QA entry point. Selected projects, executable t
 | [Python API Automation](./api-automation) | REST client, pytest, schemas, negative cases, pagination and retry boundaries | 40 deterministic + 27 opt-in live tests; Python 3.10 and 3.12 CI passed |
 | [Booking API QA](./qa-cases/api-contract-negative) | Contract testing, validation, authorization, idempotency and state transitions | 31 tests; 100% statement coverage for the named `app.py` and `store.py` modules |
 | [Checkout Regression](./qa-cases/checkout-regression) | Cart, pricing, promotions, stock boundaries and checkout UI | 24 Playwright scenarios |
-| [FinTech QA Platform](./fintech-qa-platform) | Payment/Ledger integration, webhook replay/retry, read-only multi-currency provider-to-ledger CSV reconciliation with JSON/Markdown/HTML reports, observability and evidence reporting | [CI run 50759186399](https://github.com/blvxx/qa-engineering-labs/actions/runs/50759186399): 39 pytest tests + 2 UI E2E; quality, Compose smoke/recovery and browser jobs passed; webhook and CSV report artifacts uploaded |
+| [FinTech QA Platform](./fintech-qa-platform) | Payment/Ledger integration, webhook replay/retry, read-only multi-currency provider-to-ledger CSV reconciliation with JSON/Markdown/HTML reports, observability and evidence reporting | [CI run 50760458982](https://github.com/blvxx/qa-engineering-labs/actions/runs/50760458982): 39 pytest tests + 2 UI E2E; quality, Compose smoke/recovery and browser jobs passed; webhook and CSV report artifacts uploaded |
 | [DWH Data Quality & ETL Testing](./dwh-data-quality-testing) | Airflow DAG, PostgreSQL raw/staging/core/mart, Python/SQL DQ gates, retries and reconciliation | 14 deterministic + 1 PostgreSQL integration test passed |
 | [Playwright QA Lab](https://github.com/blvxx/E2E-Automation) | Two independent browser apps: Todo QA and the Workboard SPA | 30 browser scenarios (20 Todo + 10 Workboard) and 20 documented manual cases |
 
@@ -79,7 +79,7 @@ The gates describe the evidence path from requirements and risk analysis to an e
 
 The [service page](https://blvxx.github.io/portfolio/integration-qa.html) offers a narrow, fixed-scope independent QA pilot for one client-authorised sandbox integration. The [webhook reconciliation scenario](./fintech-qa-platform/scenarios/webhook-reconciliation/) demonstrates duplicate-event suppression and retry recovery. The [CSV export reconciliation utility](./fintech-qa-platform/docs/export-reconciliation.md) compares pseudonymised provider and ledger exports, detects missing/duplicate records and amount/currency mismatches, and keeps totals separate by currency. Both demonstrations use synthetic data only and are not evidence of a real client or payment-provider integration.
 
-[FinTech CI run #50757758982](https://github.com/blvxx/qa-engineering-labs/actions/runs/50757758982) passed 38 pytest tests, 2 UI E2E tests, Compose smoke/recovery and all three CI jobs. It uploaded separate JSON/Markdown webhook and provider-to-ledger reconciliation evidence artifacts.
+[FinTech CI run #50760458982](https://github.com/blvxx/qa-engineering-labs/actions/runs/50760458982) passed 38 pytest tests, 2 UI E2E tests, Compose smoke/recovery and all three CI jobs. It uploaded separate JSON/Markdown webhook and provider-to-ledger reconciliation evidence artifacts.
 
 ## Business-oriented QA
 
@@ -99,7 +99,7 @@ These are implemented portfolio sandboxes and commercial solution concepts, not 
 - [Checkout Regression — 24 Playwright scenarios](https://github.com/blvxx/qa-engineering-labs/actions/runs/50627473985)
 - [DWH Data Quality — 14 deterministic + 1 PostgreSQL integration test passed on unchanged DWH paths](https://github.com/blvxx/qa-engineering-labs/actions/runs/50516137570)
 - [QA project inventory integrity — current-main commit 2a3f254, structure and evidence consistency](https://github.com/blvxx/qa-engineering-labs/actions/runs/50627474054)
-- [FinTech QA Platform — latest main run: 39 pytest tests, 2 UI E2E tests, Compose smoke/recovery and webhook + JSON/Markdown/HTML reconciliation artifacts](https://github.com/blvxx/qa-engineering-labs/actions/runs/50758158559)
+- [FinTech QA Platform — latest main run: 39 pytest tests, 2 UI E2E tests, Compose smoke/recovery and webhook + JSON/Markdown/HTML reconciliation artifacts](https://github.com/blvxx/qa-engineering-labs/actions/runs/50760458982)
 - [Playwright Todo — 20 scenarios across Chromium, Firefox and WebKit](https://github.com/blvxx/E2E-Automation/actions/workflows/playwright.yml)
 - [Workboard SPA — 10 scenarios across Chromium, Firefox and WebKit](https://github.com/blvxx/E2E-Automation/actions/workflows/taskboard-spa.yml)
 
