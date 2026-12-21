@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Sample provider-to-ledger reconciliation report</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#17212b;background:#f3f6f9}
+    *{box-sizing:border-box}body{margin:0;padding:32px 18px}main{max-width:1120px;margin:0 auto}
+    header,section{background:#fff;border:1px solid #dce4ec;border-radius:14px;padding:24px;margin-bottom:18px}
+    h1{font-size:clamp(26px,4vw,36px);margin:0 0 8px;letter-spacing:-.04em}h2{font-size:19px;margin:0 0 16px}
+    p,li{line-height:1.55}.meta{color:#5d6b79;font-size:13px}
+    .status{display:inline-block;font-weight:800;border-radius:999px;padding:7px 12px;font-size:12px;color:#7a3512;background:#ffeddc;border:1px solid #f3c6a0}
+    .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .metric{background:#f7f9fb;border:1px solid #e1e8ef;border-radius:10px;padding:16px}
+    .metric span{display:block;color:#5d6b79;font-size:12px}.metric strong{display:block;font-size:28px;margin-top:5px}
+    table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #e4eaf0;padding:11px 9px}
+    th{background:#f7f9fb;color:#425466;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+    .severity{display:inline-block;border-radius:5px;padding:3px 6px;background:#f1f5f9;font-size:10px;font-weight:800}
+    .high{color:#991b1b;background:#fee2e2}.medium{color:#92400e;background:#fef3c7}.muted{color:#64748b;font-size:11px}
+    .notice{color:#536273;font-size:12px}footer{color:#687787;font-size:11px;padding:8px 2px}
+    @media(max-width:760px){body{padding:15px 9px}header,section{padding:17px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}section{overflow-x:auto}table{min-width:650px}}
+    @media print{body{background:#fff;padding:0}header,section{break-inside:avoid;border-color:#cbd5e1}.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="meta">FINTECH SUPPORT &amp; QA · SYNTHETIC SAMPLE</p>
+    <h1>Provider-to-ledger reconciliation report</h1>
+    <p><span class="status">ATTENTION_REQUIRED</span></p>
+    <p class="meta">Sample data · No client records · Payment IDs replaced with report references</p>
+  </header>
+  <section>
+    <h2>Executive summary</h2>
+    <div class="metrics">
+      <article class="metric"><span>Provider rows</span><strong>5</strong></article>
+      <article class="metric"><span>Ledger rows</span><strong>5</strong></article>
+      <article class="metric"><span>Matched</span><strong>3</strong></article>
+      <article class="metric"><span>Findings</span><strong>3</strong></article>
+    </div>
+    <p class="notice">This report compares the supplied rows under the agreed matching key. It is not an accounting opinion or proof that the underlying transactions were authorised or settled.</p>
+  </section>
+  <section>
+    <h2>Totals by currency</h2>
+    <table>
+      <thead><tr><th>Currency</th><th>Provider rows</th><th>Provider total</th><th>Ledger rows</th><th>Ledger total</th><th>Difference</th></tr></thead>
+      <tbody>
+        <tr><td>KZT</td><td>2</td><td>45.00 KZT</td><td>1</td><td>35.00 KZT</td><td>10.00 KZT</td></tr>
+        <tr><td>RUB</td><td>3</td><td>278.00 RUB</td><td>4</td><td>297.00 RUB</td><td>-19.00 RUB</td></tr>
+      </tbody>
+    </table>
+    <p class="notice">Totals are calculated independently by currency. Different currencies are never added into one grand total.</p>
+  </section>
+  <section>
+    <h2>Findings</h2>
+    <table>
+      <thead><tr><th>Reference</th><th>Severity</th><th>Type</th><th>Details</th><th>Provider rows</th><th>Ledger rows</th></tr></thead>
+      <tbody>
+        <tr><td><strong>REC-001</strong><br><span class="muted">PAY-0003</span></td><td><span class="severity medium">MEDIUM</span></td><td>amount_mismatch</td><td>The provider and ledger amounts differ.</td><td>provider:4</td><td>ledger:4</td></tr>
+        <tr><td><strong>REC-002</strong><br><span class="muted">PAY-0005</span></td><td><span class="severity high">HIGH</span></td><td>missing_ledger_record</td><td>A provider settlement row has no matching ledger posting.</td><td>provider:6</td><td>none</td></tr>
+        <tr><td><strong>REC-003</strong><br><span class="muted">PAY-0006</span></td><td><span class="severity high">HIGH</span></td><td>missing_provider_record</td><td>A ledger posting exists without a matching provider settlement row.</td><td>none</td><td>ledger:6</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section>
+    <h2>Scope and limitations</h2>
+    <ul>
+      <li>All identifiers and amounts are synthetic.</li>
+      <li>The sample assumes one row per payment identifier in each source.</li>
+      <li>Fees, refunds, partial captures and split accounting entries need separately agreed matching rules.</li>
+      <li>Source files are read-only and are not embedded in this report.</li>
+      <li>A finding must be investigated with the system owner before changing any financial record.</li>
+    </ul>
+    <h2>Recommended next action</h2>
+    <p>Investigate each finding against the source system using the row references. Confirm whether the difference is a missing posting, duplicate, amount mapping, currency mapping or an intentionally split accounting entry before changing any financial records.</p>
+  </section>
+  <footer>This is a static preview based on the committed synthetic CSV fixtures. A client report is generated locally by the reconciliation CLI only from the client's approved, pseudonymised exports.</footer>
+</main>
+</body>
+</html>
