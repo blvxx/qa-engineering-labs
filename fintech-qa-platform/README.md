@@ -6,7 +6,26 @@ An end-to-end QA engineering portfolio project for a fictional payment product. 
 
 Demo environment only. No real money, banks, customer records or production systems are involved.
 
-**Recruiter presentation:** [Open the project overview](overview.html) · [Live GitHub Pages version](https://github.com/blvxx/qa-engineering-labs/tree/main/fintech-qa-platform)
+**Project overview:** [Open the technical overview](overview.html) · [Source code](https://github.com/blvxx/qa-engineering-labs/tree/main/fintech-qa-platform) · [Fintech Support & QA service offer](https://blvxx.github.io/portfolio/integration-qa.html)
+
+## Paid-pilot service demonstration
+
+The [Webhook → Sync → Reconciliation scenario](scenarios/webhook-reconciliation/README.md) connects three common integration risks in one reproducible example:
+
+- The same webhook event is delivered twice; the replay is suppressed without a second sync attempt.
+- A downstream Ledger sync returns HTTP 503; the next attempt succeeds with HTTP 201.
+- Provider settlement and ledger data differ for one payment; the report identifies the exact payment and amount difference.
+
+Run it locally with:
+
+```bash
+python scripts/webhook_reconciliation_demo.py
+pytest tests/test_webhook_reconciliation_demo.py -q
+```
+
+The runner writes JSON and Markdown evidence to `reports/webhook-reconciliation-demo/`. GitHub Actions also uploads these files as the `fintech-webhook-reconciliation-demo` artifact.
+
+**Service boundary:** this scenario is an offline simulation with synthetic data. It does not call Stripe, Adyen, a bank, a real webhook endpoint or a customer system. The proposed paid pilot is limited to one client-authorised sandbox integration and a written, agreed test scope. See the [service terms and limitations](https://blvxx.github.io/portfolio/integration-qa.html#pilot).
 
 ## Architecture
 
@@ -150,6 +169,7 @@ A recorded successful run on **23 November 2026** completed across all three job
 - Authentication, authorization, rate limiting, load testing and production security controls are out of scope.
 - The UI is a deliberately small test harness, not a production banking interface.
 - The bug report file contains templates and illustrative examples, not claims of observed defects.
+- The webhook reconciliation runner is a deterministic synthetic scenario; it is not a live payment-provider or production webhook integration.
 
 ## Maintainer
 
