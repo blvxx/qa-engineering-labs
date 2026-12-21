@@ -1,0 +1,22 @@
+{
+  "scenario_id": "DEMO-WEBHOOK-RECON-001",
+  "title": "Duplicate webhook, transient sync failure and ledger reconciliation",
+  "currency": "RUB",
+  "data_classification": "synthetic",
+  "deliveries": [
+    {"delivery_no": 1, "event_id": "evt_demo_1001", "payment_id": "pay_demo_1001", "amount_minor": 12500, "currency": "RUB", "sync_statuses": [201]},
+    {"delivery_no": 2, "event_id": "evt_demo_1001", "payment_id": "pay_demo_1001", "amount_minor": 12500, "currency": "RUB", "sync_statuses": []},
+    {"delivery_no": 3, "event_id": "evt_demo_1002", "payment_id": "pay_demo_1002", "amount_minor": 8400, "currency": "RUB", "sync_statuses": [503, 201]},
+    {"delivery_no": 4, "event_id": "evt_demo_1003", "payment_id": "pay_demo_1003", "amount_minor": 6900, "currency": "RUB", "sync_statuses": [201]}
+  ],
+  "provider_settlement": [
+    {"payment_id": "pay_demo_1001", "amount_minor": 12500, "currency": "RUB"},
+    {"payment_id": "pay_demo_1002", "amount_minor": 8400, "currency": "RUB"},
+    {"payment_id": "pay_demo_1003", "amount_minor": 6900, "currency": "RUB"}
+  ],
+  "ledger_postings": [
+    {"payment_id": "pay_demo_1001", "amount_minor": 12500, "currency": "RUB"},
+    {"payment_id": "pay_demo_1002", "amount_minor": 8400, "currency": "RUB"},
+    {"payment_id": "pay_demo_1003", "amount_minor": 6800, "currency": "RUB"}
+  ]
+}
