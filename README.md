@@ -99,7 +99,7 @@ These are implemented portfolio sandboxes and commercial solution concepts, not 
 - [Checkout Regression — 24 Playwright scenarios](https://github.com/blvxx/qa-engineering-labs/actions/runs/50627473985)
 - [DWH Data Quality — 14 deterministic + 1 PostgreSQL integration test passed on unchanged DWH paths](https://github.com/blvxx/qa-engineering-labs/actions/runs/50516137570)
 - [QA project inventory integrity — current-main commit 2a3f254, structure and evidence consistency](https://github.com/blvxx/qa-engineering-labs/actions/runs/50627474054)
-- [FinTech QA Platform — 18 API tests, 2 UI E2E tests, Compose smoke and recovery drill](https://github.com/blvxx/qa-engineering-labs/actions/runs/50627474064)
+- [FinTech QA Platform — latest main run: 38 pytest tests, 2 UI E2E tests, Compose smoke/recovery and webhook + CSV evidence artifacts](https://github.com/blvxx/qa-engineering-labs/actions/runs/50758158559)
 - [Playwright Todo — 20 scenarios across Chromium, Firefox and WebKit](https://github.com/blvxx/E2E-Automation/actions/workflows/playwright.yml)
 - [Workboard SPA — 10 scenarios across Chromium, Firefox and WebKit](https://github.com/blvxx/E2E-Automation/actions/workflows/taskboard-spa.yml)
 
