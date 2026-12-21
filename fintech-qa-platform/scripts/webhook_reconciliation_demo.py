@@ -156,6 +156,15 @@ def run_scenario(scenario: dict[str, Any]) -> dict[str, Any]:
 
     provider = _money_index(scenario.get("provider_settlement"), "provider_settlement")
     ledger = _money_index(scenario.get("ledger_postings"), "ledger_postings")
+    for source_name, source_records in (("provider_settlement", provider), ("ledger_postings", ledger)):
+        unexpected_currencies = sorted(
+            {record["currency"] for record in source_records.values() if record["currency"] != currency}
+        )
+        if unexpected_currencies:
+            raise ValueError(
+                f"{source_name} contains currencies outside this single-currency demo: "
+                f"{', '.join(unexpected_currencies)}. Use reconcile_exports.py for multi-currency exports."
+            )
     payment_ids = sorted(set(provider) | set(ledger))
     reconciliation: list[dict[str, Any]] = []
     findings: list[dict[str, Any]] = []
