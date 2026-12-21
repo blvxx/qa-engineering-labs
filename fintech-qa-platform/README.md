@@ -25,6 +25,8 @@ pytest tests/test_webhook_reconciliation_demo.py -q
 
 The runner writes JSON and Markdown evidence to `reports/webhook-reconciliation-demo/`. GitHub Actions also uploads these files as the `fintech-webhook-reconciliation-demo` artifact.
 
+Generated report folders are ignored by Git. This is a public demonstration repository: do not place client payloads, credentials or customer-specific evidence here. For a real engagement, use an approved private workspace and pass a private output directory with `--output-dir`.
+
 **Service boundary:** this scenario is an offline simulation with synthetic data. It does not call Stripe, Adyen, a bank, a real webhook endpoint or a customer system. The proposed paid pilot is limited to one client-authorised sandbox integration and a written, agreed test scope. See the [service terms and limitations](https://blvxx.github.io/portfolio/integration-qa.html#pilot).
 
 ## Architecture
