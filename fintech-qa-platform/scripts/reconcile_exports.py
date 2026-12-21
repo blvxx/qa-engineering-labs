@@ -25,6 +25,8 @@ def read_export(path: Path, label: str) -> list[dict[str, Any]]:
             if not reader.fieldnames:
                 raise ValueError(f"{label} CSV has no header row.")
 
+            if any(not isinstance(header, str) or not header.strip() for header in reader.fieldnames):
+                raise ValueError(f"{label} CSV contains an empty column name.")
             normalized_headers = [header.strip().lower() for header in reader.fieldnames]
             if len(normalized_headers) != len(set(normalized_headers)):
                 raise ValueError(f"{label} CSV contains duplicate column names.")
@@ -42,6 +44,8 @@ def read_export(path: Path, label: str) -> list[dict[str, Any]]:
             records: list[dict[str, Any]] = []
 
             for row_number, raw in enumerate(reader, start=2):
+                if None in raw:
+                    raise ValueError(f"{label} CSV row {row_number}: more values than header columns.")
                 if not raw or all(value is None or not value.strip() for value in raw.values()):
                     continue
 
