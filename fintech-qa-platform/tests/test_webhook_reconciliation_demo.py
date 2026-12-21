@@ -52,6 +52,19 @@ def test_demo_rejects_conflicting_replay_of_same_event_id():
         run_scenario(conflicting)
 
 
+def test_demo_rejects_mixed_currency_totals_instead_of_adding_them():
+    scenario = load_scenario()
+    scenario["provider_settlement"].append(
+        {"payment_id": "pay_demo_eur_1", "amount_minor": 1000, "currency": "EUR"}
+    )
+    scenario["ledger_postings"].append(
+        {"payment_id": "pay_demo_eur_1", "amount_minor": 1000, "currency": "EUR"}
+    )
+
+    with pytest.raises(ValueError, match="Use reconcile_exports.py for multi-currency exports"):
+        run_scenario(scenario)
+
+
 def test_markdown_report_explains_finding_and_synthetic_scope():
     report = run_scenario(load_scenario())
     markdown = render_markdown(report)
