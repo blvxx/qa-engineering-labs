@@ -10,6 +10,8 @@ The fixture in [scenario.json](scenario.json) contains four webhook deliveries a
 2. Payment `pay_demo_1002` hits a simulated Ledger HTTP 503. The next attempt succeeds with HTTP 201.
 3. Payment `pay_demo_1003` receives a successful sync response, but the provider settlement says 6,900 RUB minor units while the ledger contains 6,800. The reconciliation step must raise a finding for the 100-minor-unit difference.
 
+The simulator applies an explicit generic retry policy: it retries HTTP `408`, `425`, `429`, `500`, `502`, `503` and `504`, stops on other non-2xx responses, and makes at most three attempts. The policy demonstrates decision boundaries only; it does not simulate real delays, `Retry-After`, network exceptions or provider-specific rules.
+
 ## Run locally
 
 From the `fintech-qa-platform` directory:
@@ -48,7 +50,8 @@ The report status is `ATTENTION_REQUIRED` because one payment does not reconcile
 It proves that the demo workflow can:
 - recognise an identical replay and avoid processing it twice;
 - represent a transient downstream failure and successful retry;
+- stop retries after a non-retryable response and enforce a maximum attempt count;
 - compare source settlement data with ledger records;
 - produce structured and human-readable evidence.
 
-It does **not** prove an integration with Stripe, Adyen, a bank, a real webhook endpoint or a client's production system. A paid pilot must use an agreed sandbox/test environment and client-approved test data.
+It does **not** prove an integration with Stripe, Adyen, a bank, a real webhook endpoint or a client's production system. The retry classification is an illustrative default, not a promise of provider behavior or a substitute for provider-specific backoff rules. A paid pilot must use an agreed sandbox/test environment and client-approved test data.
