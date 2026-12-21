@@ -172,13 +172,16 @@ The GitHub Actions workflow publishes:
 
 ## Latest CI evidence
 
-A recorded successful run on **23 November 2026** completed across all three jobs. This is historical evidence for that revision, not a claim that the current `main` revision has passed:
+[Latest verified FinTech QA run #50758158559](https://github.com/blvxx/qa-engineering-labs/actions/runs/50758158559) completed successfully after upgrading GitHub Actions to Node 24-compatible releases:
 
-- **Quality:** Ruff lint and automated API tests passed.
-- **Compose smoke:** the payment-to-ledger transaction, idempotent replay, account-balance invariant, Prometheus/Grafana readiness and guarded local Ledger outage/recovery drill passed.
-- **UI E2E:** the Docker stack started, Playwright browser tests passed, the Allure HTML report and screenshots were generated, and the evidence bundle was uploaded.
+- **Quality:** Ruff lint passed; **38 pytest tests passed**; synthetic webhook and provider-to-ledger CSV reports generated; JUnit and both reconciliation artifacts uploaded.
+- **Compose smoke/recovery:** payment-to-ledger transaction, idempotent replay, balance invariants, Prometheus/Grafana readiness and guarded local Ledger outage/recovery drill passed.
+- **UI E2E:** Playwright tests passed; Allure report, raw results and screenshots uploaded.
+- **QA inventory:** [run #50758158684](https://github.com/blvxx/qa-engineering-labs/actions/runs/50758158684) also passed the public project inventory integrity check.
 
-[Latest verified FinTech QA run #50757758982](https://github.com/blvxx/qa-engineering-labs/actions/runs/50757758982): 38 pytest tests passed, 2 UI E2E tests passed, all three workflow jobs succeeded, and both webhook and CSV reconciliation report artifacts were uploaded. [Workflow history](https://github.com/blvxx/qa-engineering-labs/actions/workflows/fintech-qa-platform.yml).
+This evidence applies to the tested repository revision and those explicit CI checks. The demo remains synthetic; the CSV sample is not a real provider export or client engagement.
+
+[Workflow history](https://github.com/blvxx/qa-engineering-labs/actions/workflows/fintech-qa-platform.yml).
 
 ## Known limitations
 
