@@ -174,7 +174,7 @@ The GitHub Actions workflow publishes:
 
 ## Latest CI evidence
 
-[Latest verified FinTech QA run #50804078470](https://github.com/blvxx/qa-engineering-labs/actions/runs/50804078470) completed successfully after the scenario-catalogue and bounded-retry updates:
+[Latest verified FinTech QA run #50806163206](https://github.com/blvxx/qa-engineering-labs/actions/runs/50806163206) completed successfully after the scenario-catalogue, bounded-retry and out-of-order state-event updates:
 
 - **Quality:** Ruff lint passed; **48 pytest tests passed**; synthetic webhook and provider-to-ledger CSV reports generated in JSON, Markdown and self-contained HTML; JUnit and reconciliation artifacts uploaded.
 - **Compose smoke/recovery:** payment-to-ledger transaction, idempotent replay, balance invariants, Prometheus/Grafana readiness and guarded local Ledger outage/recovery drill passed.
