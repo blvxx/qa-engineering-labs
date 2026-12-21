@@ -1,0 +1,19 @@
+# Python runtime / test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local secrets and environment configuration
+.env
+.env.*
+!.env.example
+
+# Generated test and demo reports (never commit client evidence to this public repository)
+reports/
+allure-results/
+allure-report/
+playwright-report/
+test-results/
