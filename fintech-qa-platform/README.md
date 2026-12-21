@@ -6,7 +6,7 @@ An end-to-end QA engineering portfolio project for a fictional payment product. 
 
 Demo environment only. No real money, banks, customer records or production systems are involved.
 
-**Project overview:** [Open the technical overview](overview.html) · [Source code](https://github.com/blvxx/qa-engineering-labs/tree/main/fintech-qa-platform) · [Fintech Support & QA service offer](https://blvxx.github.io/portfolio/integration-qa.html)
+**Project overview:** [Open the technical overview](overview.html) · [Source code](https://github.com/blvxx/qa-engineering-labs/tree/main/fintech-qa-platform) · [Fintech Support & QA service offer](https://blvxx.github.io/portfolio/integration-qa.html) · [CSV reconciliation format and safety](docs/export-reconciliation.md)
 
 ## Paid-pilot service demonstration
 
@@ -42,6 +42,8 @@ Required CSV columns: payment_id, amount_minor, currency. The report detects mis
 
 The tool reads source files only. It does not connect to a provider, bank, database or API and does not modify the exports. The sample files are synthetic and intentionally contain a discrepancy. For a real client, use a private local workspace, export only the agreed fields, pseudonymise identifiers first, and confirm whether one row per payment is a valid matching rule for that client's accounting model. Do not commit client files or generated reports to this public repository.
 
+
+The separate [provider-to-ledger CSV reconciliation tool](docs/export-reconciliation.md) supports local, read-only comparisons of synthetic or pseudonymised exports. A [synthetic sample report](samples/export-reconciliation-example.md) shows missing rows, amount differences and independent currency totals. It is not a live payment connection or a substitute for accounting review.
 
 ## Architecture
 
@@ -176,7 +178,7 @@ A recorded successful run on **23 November 2026** completed across all three job
 - **Compose smoke:** the payment-to-ledger transaction, idempotent replay, account-balance invariant, Prometheus/Grafana readiness and guarded local Ledger outage/recovery drill passed.
 - **UI E2E:** the Docker stack started, Playwright browser tests passed, the Allure HTML report and screenshots were generated, and the evidence bundle was uploaded.
 
-[Current FinTech QA workflow and run history](https://github.com/blvxx/qa-engineering-labs/actions/workflows/fintech-qa-platform.yml). Historical run and artifact IDs from the former `portfolio` repository are not valid evidence links for this repository.
+[Latest verified FinTech QA run #50757758982](https://github.com/blvxx/qa-engineering-labs/actions/runs/50757758982): 38 pytest tests passed, 2 UI E2E tests passed, all three workflow jobs succeeded, and both webhook and CSV reconciliation report artifacts were uploaded. [Workflow history](https://github.com/blvxx/qa-engineering-labs/actions/workflows/fintech-qa-platform.yml).
 
 ## Known limitations
 
