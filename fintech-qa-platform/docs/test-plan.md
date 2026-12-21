@@ -4,6 +4,8 @@
 
 This document describes how the fictional payment product is validated, the risks covered by the current automated checks and the guarantees outside the demo scope.
 
+The exact executable coverage map is maintained in the [Automated Scenario Catalogue](test-cases.md). It maps scenario IDs to pytest, browser E2E and CI smoke evidence and lists known gaps separately from implemented checks.
+
 The system contains a Payment Service, a Ledger Service, PostgreSQL persistence, an Nginx-routed UI and browser-level payment flows. It uses synthetic data only; no real money, bank integrations or customer records are involved.
 
 ## 2. Critical business invariants
