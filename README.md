@@ -34,7 +34,7 @@ This repository is the dedicated QA entry point. Selected projects, executable t
 | [Python API Automation](./api-automation) | REST client, pytest, schemas, negative cases, pagination and retry boundaries | 40 deterministic + 27 opt-in live tests; Python 3.10 and 3.12 CI passed |
 | [Booking API QA](./qa-cases/api-contract-negative) | Contract testing, validation, authorization, idempotency and state transitions | 31 tests; 100% statement coverage for the named `app.py` and `store.py` modules |
 | [Checkout Regression](./qa-cases/checkout-regression) | Cart, pricing, promotions, stock boundaries and checkout UI | 24 Playwright scenarios |
-| [FinTech QA Platform](./fintech-qa-platform) | Payment/Ledger integration, webhook replay, retry recovery, reconciliation, observability and reporting | [Current-main CI](https://github.com/blvxx/qa-engineering-labs/actions/runs/50749916775): 23 API tests + 2 UI E2E tests; all 3 jobs passed; webhook report artifact uploaded |
+| [FinTech QA Platform](./fintech-qa-platform) | Payment/Ledger integration, webhook replay/retry, read-only multi-currency provider-to-ledger CSV reconciliation, observability and evidence reporting | [CI run 50757758982](https://github.com/blvxx/qa-engineering-labs/actions/runs/50757758982): 38 pytest tests + 2 UI E2E; quality, Compose smoke/recovery and browser jobs passed; webhook and CSV report artifacts uploaded |
 | [DWH Data Quality & ETL Testing](./dwh-data-quality-testing) | Airflow DAG, PostgreSQL raw/staging/core/mart, Python/SQL DQ gates, retries and reconciliation | 14 deterministic + 1 PostgreSQL integration test passed |
 | [Playwright QA Lab](https://github.com/blvxx/E2E-Automation) | Two independent browser apps: Todo QA and the Workboard SPA | 30 browser scenarios (20 Todo + 10 Workboard) and 20 documented manual cases |
 
@@ -77,9 +77,9 @@ The gates describe the evidence path from requirements and risk analysis to an e
 
 ## FinTech Support & QA — paid-pilot demonstration
 
-The [service page](https://blvxx.github.io/portfolio/integration-qa.html) offers a narrow, fixed-scope independent QA pilot for one client-authorised sandbox integration. The [webhook reconciliation scenario](./fintech-qa-platform/scenarios/webhook-reconciliation/) demonstrates duplicate-event suppression, recovery from a simulated HTTP 503 and provider-to-ledger mismatch reporting. It uses synthetic data only and is not evidence of a real client or payment-provider integration.
+The [service page](https://blvxx.github.io/portfolio/integration-qa.html) offers a narrow, fixed-scope independent QA pilot for one client-authorised sandbox integration. The [webhook reconciliation scenario](./fintech-qa-platform/scenarios/webhook-reconciliation/) demonstrates duplicate-event suppression and retry recovery. The [CSV export reconciliation utility](./fintech-qa-platform/docs/export-reconciliation.md) compares pseudonymised provider and ledger exports, detects missing/duplicate records and amount/currency mismatches, and keeps totals separate by currency. Both demonstrations use synthetic data only and are not evidence of a real client or payment-provider integration.
 
-[Current-main FinTech run #50749916775](https://github.com/blvxx/qa-engineering-labs/actions/runs/50749916775) passed 23 API tests, 2 UI E2E tests, the Compose smoke/recovery job and uploaded the JSON/Markdown webhook report as an artifact.
+[FinTech CI run #50757758982](https://github.com/blvxx/qa-engineering-labs/actions/runs/50757758982) passed 38 pytest tests, 2 UI E2E tests, Compose smoke/recovery and all three CI jobs. It uploaded separate JSON/Markdown webhook and provider-to-ledger reconciliation evidence artifacts.
 
 ## Business-oriented QA
 
