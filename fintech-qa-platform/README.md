@@ -172,7 +172,7 @@ The GitHub Actions workflow publishes:
 
 ## Latest CI evidence
 
-[Latest verified FinTech QA run #50759095952](https://github.com/blvxx/qa-engineering-labs/actions/runs/50759095952) completed successfully after upgrading GitHub Actions to Node 24-compatible releases:
+[Latest verified FinTech QA run #50759186399](https://github.com/blvxx/qa-engineering-labs/actions/runs/50759186399) completed successfully after upgrading GitHub Actions to Node 24-compatible releases:
 
 - **Quality:** Ruff lint passed; **39 pytest tests passed**; synthetic webhook and provider-to-ledger CSV reports generated in JSON, Markdown and self-contained HTML; JUnit and reconciliation artifacts uploaded.
 - **Compose smoke/recovery:** payment-to-ledger transaction, idempotent replay, balance invariants, Prometheus/Grafana readiness and guarded local Ledger outage/recovery drill passed.
