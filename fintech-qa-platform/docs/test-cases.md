@@ -49,6 +49,7 @@ These cases run against the offline fixture in `scenarios/webhook-reconciliation
 | WEB-004 | Conflicting event replay | Reuse an event ID but change its payment payload. | Scenario is rejected with a conflicting-duplicate error. | `tests/test_webhook_reconciliation_demo.py::test_demo_rejects_conflicting_replay_of_same_event_id` |
 | WEB-005 | Mixed currency in single-currency fixture | Add another currency to the single-currency demonstration. | Runner rejects the fixture and directs multi-currency work to the CSV reconciliation utility. | `tests/test_webhook_reconciliation_demo.py::test_demo_rejects_mixed_currency_totals_instead_of_adding_them` |
 | WEB-006 | Report scope and finding explanation | Render the synthetic report as Markdown. | Report explains the finding and explicitly states the synthetic/demo limitations. | `tests/test_webhook_reconciliation_demo.py::test_markdown_report_explains_finding_and_synthetic_scope` |
+| WEB-007 | Bounded retry classification | Try a permanent HTTP 400, transient 429/503 responses, and a sequence exceeding the configured attempt limit. | Permanent 4xx stops immediately; retryable statuses may recover; no more than three attempts are made. | `tests/test_webhook_reconciliation_demo.py::test_demo_applies_bounded_retry_policy` (3 parameter cases) |
 
 ## 4. Provider-to-Ledger CSV reconciliation
 
@@ -94,7 +95,7 @@ The following are deliberately **not marked as covered**. They require a documen
 - **Webhook authenticity:** signature/HMAC verification, secret rotation, timestamp tolerance and replay-window policy are not implemented in the offline webhook simulator.
 - **Event ordering and payment state transitions:** delayed or out-of-order events, monotonic status transitions and stale-event handling do not have an automated state-machine test pack.
 - **Provider lifecycle:** authorize, capture, partial capture, void/cancel, refund and chargeback are not represented as a provider-specific lifecycle suite.
-- **Retry policy boundaries:** 429/rate-limit handling, retry budgets, backoff timing, dead-letter handling and permanent-failure escalation are not comprehensively tested.
+- **Retry policy boundaries:** the synthetic runner classifies 429 and selected 5xx statuses as retryable, stops on other non-2xx statuses and caps attempts at three. Actual `Retry-After` handling, backoff timing, transport exceptions, dead-letter handling and provider-specific overrides are not simulated.
 - **Concurrency:** simultaneous requests with the same idempotency key and database race conditions are not covered by the current isolated tests.
 - **Complex accounting models:** split journal entries, fees, partial refunds/captures and multiple rows per payment are outside the CSV matching model.
 - **Provider-specific behavior:** no external PSP/bank integration is claimed or tested; a real provider pack must use its official sandbox and documented API version.
