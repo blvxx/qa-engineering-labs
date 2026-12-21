@@ -36,6 +36,15 @@ jobs:
         run: |
           mkdir -p reports
           pytest tests --junitxml=reports/junit.xml
+      - name: Generate synthetic webhook-to-ledger report
+        run: python scripts/webhook_reconciliation_demo.py --output-dir reports/webhook-reconciliation-demo
+      - name: Upload webhook reconciliation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fintech-webhook-reconciliation-demo
+          path: fintech-qa-platform/reports/webhook-reconciliation-demo/
+          if-no-files-found: ignore
       - name: Upload JUnit report
         if: always()
         uses: actions/upload-artifact@v4
