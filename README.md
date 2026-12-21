@@ -1,6 +1,6 @@
 # QA Engineering Labs — API, E2E & Data Quality Testing
 
-> **Engineering context:** this repository is the QA and data-quality branch of the [blvxx Independent Engineering lab](https://blvxx.github.io/portfolio/). It contains runnable test projects, automation code, test strategies, reports and CI workflows. See the [QA Engineering case study](https://blvxx.github.io/portfolio/case-studies.html#qa) for the architecture and evidence map. The FinTech lab is also packaged as a [fixed-scope blvxx Payment Integration Assurance pilot](https://blvxx.github.io/portfolio/integration-qa.html).
+> **Engineering context:** this repository is the QA and data-quality branch of the [blvxx Independent Engineering lab](https://blvxx.github.io/portfolio/). It contains runnable test projects, automation code, test strategies, reports and CI workflows. See the [QA Engineering case study](https://blvxx.github.io/portfolio/case-studies.html#qa) for the architecture and evidence map. The FinTech lab is also packaged as a [fixed-scope blvxx Payment Integration Assurance pilot](https://blvxx.github.io/portfolio/integration-qa.html). Client data remains outside this public repository; see the [security and data-handling boundaries](https://blvxx.github.io/portfolio/security-data-handling.html) and the [operational runbook](https://github.com/blvxx/portfolio/blob/main/docs/CLIENT_DATA_HANDLING_RUNBOOK.md).
 
 
 **Web/API Testing · Python Automation · Integration & Data Quality**
