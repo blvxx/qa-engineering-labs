@@ -6,7 +6,7 @@ An end-to-end QA engineering portfolio project for a fictional payment product. 
 
 Demo environment only. No real money, banks, customer records or production systems are involved.
 
-**Project overview:** [Open the technical overview](overview.html) · [Source code](https://github.com/blvxx/qa-engineering-labs/tree/main/fintech-qa-platform) · [blvxx Payment Integration Assurance service offer](https://blvxx.github.io/portfolio/integration-qa.html) · [Data handling boundaries](https://blvxx.github.io/portfolio/security-data-handling.html) · [CSV reconciliation format and safety](docs/export-reconciliation.md) · [Automated scenario catalogue](docs/test-cases.md)
+**Project overview:** [Open the technical overview](overview.html) · [Source code](https://github.com/blvxx/qa-engineering-labs/tree/main/fintech-qa-platform) · [blvxx Payment Integration Assurance service offer](https://blvxx.github.io/portfolio/integration-qa.html) · [Data handling boundaries](https://blvxx.github.io/portfolio/security-data-handling.html) · [CSV reconciliation format and safety](docs/export-reconciliation.md) · [Automated scenario catalogue](docs/test-cases.md) · [Generic webhook signature helper](docs/webhook-signature-validation.md)
 
 ## Paid-pilot service demonstration
 
@@ -30,6 +30,18 @@ The runner writes JSON and Markdown evidence to `reports/webhook-reconciliation-
 Generated report folders are ignored by Git. This is a public demonstration repository: do not place client payloads, credentials or customer-specific evidence here. For a real engagement, use an approved private workspace and pass a private output directory with `--output-dir`.
 
 **Service boundary:** this scenario is an offline simulation with synthetic data. It does not call Stripe, Adyen, a bank, a real webhook endpoint or a customer system. The proposed paid pilot is limited to one client-authorised sandbox integration and a written, agreed test scope. See the [service terms and limitations](https://blvxx.github.io/portfolio/integration-qa.html#pilot).
+
+## Generic webhook signature validation
+
+The isolated [HMAC-SHA256 helper](docs/webhook-signature-validation.md) verifies a timestamped signature over the exact raw request body bytes. It rejects modified payloads, wrong secrets, malformed digests and timestamps outside the allowed window, using constant-time digest comparison.
+
+This helper is **not wired into the offline webhook scenario runner** and is not a provider-specific implementation. The provider's official signature header, canonical message, key rotation and durable replay handling must be implemented and verified separately.
+
+Run its focused tests:
+
+```bash
+pytest tests/test_webhook_signature.py -q
+```
 
 ## Provider-to-ledger CSV reconciliation
 
