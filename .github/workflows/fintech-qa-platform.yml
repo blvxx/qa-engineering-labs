@@ -31,7 +31,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
       - name: Lint
-        run: ruff check services tests e2e
+        run: ruff check services tests e2e scripts
       - name: Automated API tests
         run: |
           mkdir -p reports
