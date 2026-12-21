@@ -23,19 +23,20 @@
       <section class="hero">
         <div class="eyebrow">Independent QA engineering case · 2026</div>
         <h1>FinTech QA<br><span class="gradient">Engineering Platform</span></h1>
-        <p class="lead">Демонстрационная платёжная платформа, на которой проверяется полный путь операции: от отправки REST-запроса и обработки сервисами до записи в ledger, изменения баланса и проверки результата в браузере.</p>
+        <p class="lead">Демонстрационный QA-стенд для платёжных и API-интеграций. Он показывает проверку бизнес-потока, повторных webhook-событий, восстановления после ошибки синхронизации, сверки с ledger и доказательного отчёта. Это техническая демонстрация услуги, а не клиентское внедрение.</p>
         <div class="actions">
-          <a class="btn primary" href="https://github.com/blvxx/portfolio/tree/main/fintech-qa-platform">Открыть исходный код ↗</a>
-          <a class="btn secondary" href="https://github.com/blvxx/portfolio/actions/runs/44876335369">Посмотреть успешный CI ↗</a>
+          <a class="btn primary" href="https://blvxx.github.io/portfolio/integration-qa.html">Условия услуги и платного пилота ↗</a>
+          <a class="btn secondary" href="https://github.com/blvxx/qa-engineering-labs/tree/main/fintech-qa-platform">Открыть исходный код ↗</a>
+          <a class="btn secondary" href="https://github.com/blvxx/qa-engineering-labs/actions/workflows/fintech-qa-platform.yml">Текущий CI и история запусков ↗</a>
           <a class="btn secondary" href="README.md">Техническая документация ↗</a>
         </div>
       </section>
 
       <section class="stats" aria-label="Проверенные результаты проекта">
-        <div class="stat"><strong>9</strong><span>API-тестов pytest</span></div>
-        <div class="stat"><strong>2</strong><span>браузерных E2E-сценария Playwright</span></div>
-        <div class="stat"><strong>3/3</strong><span>успешных CI job в последнем проверенном запуске</span></div>
-        <div class="stat"><strong>11</strong><span>автоматизированных проверок суммарно</span></div>
+        <div class="stat"><strong>4 → 3</strong><span>webhook-доставки → уникальные события в синтетическом кейсе</span></div>
+        <div class="stat"><strong>503 → 201</strong><span>ошибка синхронизации и успешный повтор</span></div>
+        <div class="stat"><strong>100</strong><span>minor units: обнаруженное расхождение ledger</span></div>
+        <div class="stat"><strong>3</strong><span>CI job: quality, Compose smoke, browser E2E</span></div>
       </section>
 
       <section class="section">
@@ -82,6 +83,18 @@
       </section>
 
       <section class="section">
+        <h2>Сценарий проверки интеграции</h2>
+        <p class="sub">Сценарий полностью синтетический и запускается локально: повтор события не создаёт вторую синхронизацию, временный HTTP 503 восстанавливается повторным запросом, а сравнение данных находит расхождение 100 minor units (1.00 RUB).</p>
+        <div class="panel">
+          <ul>
+            <li>4 доставки, 3 уникальных события, 1 повтор подавлен.</li>
+            <li>1 временная ошибка Ledger (HTTP 503), восстановление на следующей попытке (HTTP 201).</li>
+            <li>3 строки сверки; обнаружено одно намеренно внесённое расхождение: провайдер 6,900, ledger 6,800 minor units.</li>
+            <li>Генератор формирует JSON и Markdown, а GitHub Actions сохраняет их как CI artifact.</li>
+          </ul>
+          <div class="links"><a href="https://github.com/blvxx/qa-engineering-labs/tree/main/fintech-qa-platform/scenarios/webhook-reconciliation">Сценарий и ожидаемый результат ↗</a><a href="https://github.com/blvxx/qa-engineering-labs/blob/main/fintech-qa-platform/scripts/webhook_reconciliation_demo.py">Генератор отчёта ↗</a></div>
+        </div>
+
         <h2>Архитектура тестового стенда</h2>
         <p class="sub">Сервисы запускаются в Docker Compose. UI отдаётся Nginx, backend-сервисы взаимодействуют по HTTP и сохраняют данные в PostgreSQL.</p>
         <div class="panel">
@@ -127,17 +140,17 @@
             <li><span class="check">✓</span> <b>compose-smoke</b> — сборка сервисов, платёж, повторный запрос и проверка балансов в PostgreSQL</li>
             <li><span class="check">✓</span> <b>ui-e2e</b> — запуск Chromium, Playwright, генерация Allure и публикация скриншотов</li>
           </ul>
-          <p class="sub">Последний проверенный запуск: <a href="https://github.com/blvxx/portfolio/actions/runs/44876335369">GitHub Actions · run #44876335369</a>. Все три job завершились успешно; JUnit и Allure загружены как CI artifacts.</p>
+          <p class="sub">Исторический успешный запуск от 23 ноября 2026 года не является доказательством для текущего main. Проверяйте последний запуск по актуальной ревизии в <a href="https://github.com/blvxx/qa-engineering-labs/actions/workflows/fintech-qa-platform.yml">истории workflow</a>; отчёт webhook-сценария публикуется отдельным CI artifact.</p>
           <div class="links">
-            <a href="https://github.com/blvxx/portfolio/actions/runs/44876335369">CI run ↗</a>
-            <a href="https://github.com/blvxx/portfolio/tree/main/fintech-qa-platform/e2e">E2E tests ↗</a>
-            <a href="https://github.com/blvxx/portfolio/tree/main/fintech-qa-platform/docs">Test documentation ↗</a>
-            <a href="https://github.com/blvxx/portfolio/tree/main/fintech-qa-platform/postman">Postman collection ↗</a>
+            <a href="https://github.com/blvxx/qa-engineering-labs/actions/workflows/fintech-qa-platform.yml">CI workflow ↗</a>
+            <a href="https://github.com/blvxx/qa-engineering-labs/tree/main/fintech-qa-platform/e2e">E2E tests ↗</a>
+            <a href="https://github.com/blvxx/qa-engineering-labs/tree/main/fintech-qa-platform/docs">Test documentation ↗</a>
+            <a href="https://github.com/blvxx/qa-engineering-labs/tree/main/fintech-qa-platform/postman">Postman collection ↗</a>
           </div>
         </div>
       </section>
 
-      <aside class="notice"><b>Границы демонстрации.</b> Это учебно-портфолийный стенд с синтетическими данными, а не реальная платёжная система. Сервисы используют один экземпляр PostgreSQL с раздельными таблицами; межсервисный вызов синхронный. Авторизация, production security, нагрузочное тестирование и outbox/saga не входят в объём проекта.</aside>
+      <aside class="notice"><b>Границы демонстрации.</b> Вебхук-сценарий моделирует событие, доставку и результаты синхронизации локально; это не подключение к Stripe, Adyen или банковскому webhook endpoint.  Это учебно-портфолийный стенд с синтетическими данными, а не реальная платёжная система. Сервисы используют один экземпляр PostgreSQL с раздельными таблицами; межсервисный вызов синхронный. Авторизация, production security, нагрузочное тестирование и outbox/saga не входят в объём проекта.</aside>
     </main>
 
     <footer class="footer">Артём Калинин · QA Engineering Portfolio · <a href="https://github.com/blvxx">GitHub</a> · <a href="../index.html">Основное портфолио</a></footer>
