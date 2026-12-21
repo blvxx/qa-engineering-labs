@@ -172,12 +172,12 @@ The GitHub Actions workflow publishes:
 
 ## Latest CI evidence
 
-[Latest verified FinTech QA run #50758158559](https://github.com/blvxx/qa-engineering-labs/actions/runs/50758158559) completed successfully after upgrading GitHub Actions to Node 24-compatible releases:
+[Latest verified FinTech QA run #50759095952](https://github.com/blvxx/qa-engineering-labs/actions/runs/50759095952) completed successfully after upgrading GitHub Actions to Node 24-compatible releases:
 
-- **Quality:** Ruff lint passed; **38 pytest tests passed**; synthetic webhook and provider-to-ledger CSV reports generated; JUnit and both reconciliation artifacts uploaded.
+- **Quality:** Ruff lint passed; **39 pytest tests passed**; synthetic webhook and provider-to-ledger CSV reports generated in JSON, Markdown and self-contained HTML; JUnit and reconciliation artifacts uploaded.
 - **Compose smoke/recovery:** payment-to-ledger transaction, idempotent replay, balance invariants, Prometheus/Grafana readiness and guarded local Ledger outage/recovery drill passed.
 - **UI E2E:** Playwright tests passed; Allure report, raw results and screenshots uploaded.
-- **QA inventory:** [run #50758158684](https://github.com/blvxx/qa-engineering-labs/actions/runs/50758158684) also passed the public project inventory integrity check.
+- **QA inventory:** [run #50759299775](https://github.com/blvxx/qa-engineering-labs/actions/runs/50759299775) also passed the public project inventory integrity check.
 
 This evidence applies to the tested repository revision and those explicit CI checks. The demo remains synthetic; the CSV sample is not a real provider export or client engagement.
 
