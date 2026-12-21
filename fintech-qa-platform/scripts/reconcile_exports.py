@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import html
 import json
 import re
 from collections import defaultdict
@@ -347,13 +348,148 @@ def render_markdown(report: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
-def write_report(report: dict[str, Any], output_dir: Path) -> tuple[Path, Path]:
+def render_html(report: dict[str, Any]) -> str:
+    """Render a self-contained, offline HTML report with escaped dynamic values."""
+    summary = report["summary"]
+
+    def esc(value: Any) -> str:
+        return html.escape(str(value), quote=True)
+
+    status_class = "attention" if report["status"] == "ATTENTION_REQUIRED" else "pass"
+    metric_items = [
+        ("Provider rows", summary["provider_rows"]),
+        ("Ledger rows", summary["ledger_rows"]),
+        ("Matched", summary["matched_records"]),
+        ("Findings", summary["findings"]),
+    ]
+    metrics_html = "\n".join(
+        f'<article class="metric"><span>{esc(label)}</span><strong>{esc(value)}</strong></article>'
+        for label, value in metric_items
+    )
+
+    total_rows: list[str] = []
+    for currency, totals in report["totals_by_currency"].items():
+        total_rows.append(
+            "<tr>"
+            f"<td>{esc(currency)}</td>"
+            f"<td>{esc(totals['provider_rows'])}</td>"
+            f"<td>{esc(_format_money(totals['provider_total_minor'], currency))}</td>"
+            f"<td>{esc(totals['ledger_rows'])}</td>"
+            f"<td>{esc(_format_money(totals['ledger_total_minor'], currency))}</td>"
+            f"<td>{esc(_format_money(totals['difference_minor'], currency))}</td>"
+            "</tr>"
+        )
+
+    findings_rows: list[str] = []
+    for finding in report["findings"]:
+        provider_refs = ", ".join(finding["provider_row_refs"]) or "none"
+        ledger_refs = ", ".join(finding["ledger_row_refs"]) or "none"
+        findings_rows.append(
+            "<tr>"
+            f"<td><strong>{esc(finding['id'])}</strong><br><span class=\"muted\">{esc(finding['payment_ref'])}</span></td>"
+            f"<td><span class=\"severity {esc(finding['severity'])}\">{esc(finding['severity'].upper())}</span></td>"
+            f"<td>{esc(finding['type'])}</td>"
+            f"<td>{esc(finding['details'])}</td>"
+            f"<td>{esc(provider_refs)}</td>"
+            f"<td>{esc(ledger_refs)}</td>"
+            "</tr>"
+        )
+
+    if not findings_rows:
+        findings_rows.append('<tr><td colspan="6">No differences were found in the supplied exports.</td></tr>')
+
+    limitations_html = "\n".join(f"<li>{esc(item)}</li>" for item in report["limitations"])
+    generated = esc(report["generated_at_utc"])
+    classification = esc(report["data_classification"])
+    status = esc(report["status"])
+
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Provider-to-ledger reconciliation report</title>
+  <style>
+    :root {{ font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; color: #17212b; background: #f3f6f9; }}
+    * {{ box-sizing: border-box; }}
+    body {{ margin: 0; padding: 32px 18px; }}
+    main {{ max-width: 1120px; margin: 0 auto; }}
+    header, section {{ background: #fff; border: 1px solid #dce4ec; border-radius: 14px; padding: 24px; margin-bottom: 18px; }}
+    h1 {{ font-size: clamp(26px, 4vw, 36px); margin: 0 0 8px; letter-spacing: -.04em; }}
+    h2 {{ font-size: 19px; margin: 0 0 16px; }}
+    p, li {{ line-height: 1.55; }}
+    .meta {{ color: #5d6b79; font-size: 13px; }}
+    .status {{ display: inline-block; font-weight: 800; border-radius: 999px; padding: 7px 12px; font-size: 12px; }}
+    .status.attention {{ color: #7a3512; background: #ffeddc; border: 1px solid #f3c6a0; }}
+    .status.pass {{ color: #14532d; background: #dcfce7; border: 1px solid #a7e4ba; }}
+    .metrics {{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }}
+    .metric {{ background: #f7f9fb; border: 1px solid #e1e8ef; border-radius: 10px; padding: 16px; }}
+    .metric span {{ display: block; color: #5d6b79; font-size: 12px; }}
+    .metric strong {{ display: block; font-size: 28px; margin-top: 5px; }}
+    table {{ width: 100%; border-collapse: collapse; font-size: 13px; }}
+    th, td {{ text-align: left; vertical-align: top; border-bottom: 1px solid #e4eaf0; padding: 11px 9px; }}
+    th {{ background: #f7f9fb; color: #425466; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }}
+    .severity {{ display: inline-block; border-radius: 5px; padding: 3px 6px; background: #f1f5f9; font-size: 10px; font-weight: 800; }}
+    .severity.high {{ color: #991b1b; background: #fee2e2; }}
+    .severity.medium {{ color: #92400e; background: #fef3c7; }}
+    .muted {{ color: #64748b; font-size: 11px; }}
+    .notice {{ color: #536273; font-size: 12px; }}
+    footer {{ color: #687787; font-size: 11px; padding: 8px 2px; }}
+    @media (max-width: 760px) {{ body {{ padding: 15px 9px; }} header, section {{ padding: 17px; }} .metrics {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }} section {{ overflow-x: auto; }} table {{ min-width: 650px; }} }}
+    @media print {{ body {{ background: #fff; padding: 0; }} header, section {{ break-inside: avoid; border-color: #cbd5e1; }} .metrics {{ grid-template-columns: repeat(4, minmax(0, 1fr)); }} }}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="meta">FINTECH SUPPORT &amp; QA · EXPORT RECONCILIATION</p>
+    <h1>Provider-to-ledger reconciliation report</h1>
+    <p><span class="status {status_class}">{status}</span></p>
+    <p class="meta">Generated (UTC): {generated} · Data classification: {classification}</p>
+  </header>
+  <section>
+    <h2>Executive summary</h2>
+    <div class="metrics">{metrics_html}</div>
+    <p class="notice">This report compares the supplied rows under the agreed matching key. It is not an accounting opinion or proof that the underlying transactions were authorised or settled.</p>
+  </section>
+  <section>
+    <h2>Totals by currency</h2>
+    <table>
+      <thead><tr><th>Currency</th><th>Provider rows</th><th>Provider total</th><th>Ledger rows</th><th>Ledger total</th><th>Difference</th></tr></thead>
+      <tbody>{''.join(total_rows)}</tbody>
+    </table>
+    <p class="notice">Totals are calculated independently by currency. Different currencies are never added into one grand total.</p>
+  </section>
+  <section>
+    <h2>Findings</h2>
+    <table>
+      <thead><tr><th>Reference</th><th>Severity</th><th>Type</th><th>Details</th><th>Provider rows</th><th>Ledger rows</th></tr></thead>
+      <tbody>{''.join(findings_rows)}</tbody>
+    </table>
+  </section>
+  <section>
+    <h2>Scope and limitations</h2>
+    <ul>{limitations_html}</ul>
+    <h2>Recommended next action</h2>
+    <p>Investigate each finding against the source system using the row references. Confirm whether the difference is a missing posting, duplicate, amount mapping, currency mapping or an intentionally split accounting entry before changing any financial records.</p>
+  </section>
+  <footer>Generated locally from synthetic or pseudonymised CSV exports. Source files are read-only and are not embedded in this report.</footer>
+</main>
+</body>
+</html>
+"""
+
+
+def write_report(report: dict[str, Any], output_dir: Path) -> tuple[Path, Path, Path]:
     output_dir.mkdir(parents=True, exist_ok=True)
     json_path = output_dir / "export-reconciliation-report.json"
     markdown_path = output_dir / "export-reconciliation-report.md"
+    html_path = output_dir / "export-reconciliation-report.html"
     json_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     markdown_path.write_text(render_markdown(report), encoding="utf-8")
-    return json_path, markdown_path
+    html_path.write_text(render_html(report), encoding="utf-8")
+    return json_path, markdown_path, html_path
 
 
 def main() -> int:
@@ -375,7 +511,7 @@ def main() -> int:
         provider = read_export(args.provider_csv, "Provider")
         ledger = read_export(args.ledger_csv, "Ledger")
         report = reconcile_exports(provider, ledger, args.data_classification)
-        json_path, markdown_path = write_report(report, args.output_dir)
+        json_path, markdown_path, html_path = write_report(report, args.output_dir)
     except (OSError, ValueError) as exc:
         parser.exit(2, f"error: {exc}\n")
 
@@ -383,6 +519,7 @@ def main() -> int:
     print(f"Findings: {report['summary']['findings']}")
     print(f"JSON report: {json_path}")
     print(f"Markdown report: {markdown_path}")
+    print(f"HTML report: {html_path}")
     return 0
 
 
