@@ -1,0 +1,54 @@
+# Webhook → Sync → Reconciliation: service demo
+
+This is a deterministic, local-only demonstration of the type of integration QA evidence delivered in a fixed-scope pilot.
+
+## Scenario
+
+The fixture in [scenario.json](scenario.json) contains four webhook deliveries and three unique events:
+
+1. Payment `pay_demo_1001` is delivered twice with the same event ID and payload. The second delivery must be suppressed; it must not trigger another sync.
+2. Payment `pay_demo_1002` hits a simulated Ledger HTTP 503. The next attempt succeeds with HTTP 201.
+3. Payment `pay_demo_1003` receives a successful sync response, but the provider settlement says 6,900 RUB minor units while the ledger contains 6,800. The reconciliation step must raise a finding for the 100-minor-unit difference.
+
+## Run locally
+
+From the `fintech-qa-platform` directory:
+
+```bash
+python scripts/webhook_reconciliation_demo.py
+pytest tests/test_webhook_reconciliation_demo.py -q
+```
+
+The runner writes two files to `reports/webhook-reconciliation-demo/`:
+
+- `webhook-reconciliation-report.md` — human-readable client-style summary.
+- `webhook-reconciliation-report.json` — structured evidence for further processing.
+
+The runner uses only Python's standard library. It does not start Docker, contact a payment provider, use external credentials or write to the FinTech demo database.
+
+## Expected demonstration result
+
+| Check | Expected result |
+|---|---:|
+| Webhook deliveries | 4 |
+| Unique events | 3 |
+| Duplicate deliveries suppressed | 1 |
+| Transient sync errors | 1 |
+| Recovery after retry | 1 |
+| Reconciliation records | 3 |
+| Reconciliation mismatches | 1 |
+| Provider settlement total | 27,800 minor units (278.00 RUB) |
+| Ledger total | 27,700 minor units (277.00 RUB) |
+| Unreconciled difference | 100 minor units (1.00 RUB) |
+
+The report status is `ATTENTION_REQUIRED` because one payment does not reconcile. That is an intentional finding in this test fixture, not an observed defect in a client or production system.
+
+## What this proves — and what it does not
+
+It proves that the demo workflow can:
+- recognise an identical replay and avoid processing it twice;
+- represent a transient downstream failure and successful retry;
+- compare source settlement data with ledger records;
+- produce structured and human-readable evidence.
+
+It does **not** prove an integration with Stripe, Adyen, a bank, a real webhook endpoint or a client's production system. A paid pilot must use an agreed sandbox/test environment and client-approved test data.
