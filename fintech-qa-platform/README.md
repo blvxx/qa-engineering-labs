@@ -6,7 +6,7 @@ An end-to-end QA engineering portfolio project for a fictional payment product. 
 
 Demo environment only. No real money, banks, customer records or production systems are involved.
 
-**Project overview:** [Open the technical overview](overview.html) · [Source code](https://github.com/blvxx/qa-engineering-labs/tree/main/fintech-qa-platform) · [blvxx Payment Integration Assurance service offer](https://blvxx.github.io/portfolio/integration-qa.html) · [Data handling boundaries](https://blvxx.github.io/portfolio/security-data-handling.html) · [CSV reconciliation format and safety](docs/export-reconciliation.md)
+**Project overview:** [Open the technical overview](overview.html) · [Source code](https://github.com/blvxx/qa-engineering-labs/tree/main/fintech-qa-platform) · [blvxx Payment Integration Assurance service offer](https://blvxx.github.io/portfolio/integration-qa.html) · [Data handling boundaries](https://blvxx.github.io/portfolio/security-data-handling.html) · [CSV reconciliation format and safety](docs/export-reconciliation.md) · [Automated scenario catalogue](docs/test-cases.md)
 
 ## Paid-pilot service demonstration
 
@@ -14,6 +14,7 @@ The [Webhook → Sync → Reconciliation scenario](scenarios/webhook-reconciliat
 
 - The same webhook event is delivered twice; the replay is suppressed without a second sync attempt.
 - A downstream Ledger sync returns HTTP 503; the next attempt succeeds with HTTP 201.
+- The synthetic retry policy retries only HTTP 408, 425, 429, 500, 502, 503 and 504, stops on other non-2xx statuses and caps attempts at three.
 - Provider settlement and ledger data differ for one payment; the report identifies the exact payment and amount difference.
 
 Run it locally with:
@@ -172,9 +173,9 @@ The GitHub Actions workflow publishes:
 
 ## Latest CI evidence
 
-[Latest verified FinTech QA run #50794165833](https://github.com/blvxx/qa-engineering-labs/actions/runs/50794165833) completed successfully after upgrading GitHub Actions to Node 24-compatible releases:
+[Latest verified FinTech QA run #50804078470](https://github.com/blvxx/qa-engineering-labs/actions/runs/50804078470) completed successfully after the scenario-catalogue and bounded-retry updates:
 
-- **Quality:** Ruff lint passed; **39 pytest tests passed**; synthetic webhook and provider-to-ledger CSV reports generated in JSON, Markdown and self-contained HTML; JUnit and reconciliation artifacts uploaded.
+- **Quality:** Ruff lint passed; **42 pytest tests passed**; synthetic webhook and provider-to-ledger CSV reports generated in JSON, Markdown and self-contained HTML; JUnit and reconciliation artifacts uploaded.
 - **Compose smoke/recovery:** payment-to-ledger transaction, idempotent replay, balance invariants, Prometheus/Grafana readiness and guarded local Ledger outage/recovery drill passed.
 - **UI E2E:** Playwright tests passed; Allure report, raw results and screenshots uploaded.
 - **QA inventory:** [run #50794314058](https://github.com/blvxx/qa-engineering-labs/actions/runs/50794314058) also passed the public project inventory integrity check.
@@ -191,6 +192,7 @@ This evidence applies to the tested repository revision and those explicit CI ch
 - The UI is a deliberately small test harness, not a production banking interface.
 - The bug report file contains templates and illustrative examples, not claims of observed defects.
 - The webhook reconciliation runner is a deterministic synthetic scenario; it is not a live payment-provider or production webhook integration.
+- The retry classification is an illustrative generic default; provider-specific backoff, `Retry-After`, network exceptions and dead-letter behavior are not simulated.
 
 ## Maintainer
 
