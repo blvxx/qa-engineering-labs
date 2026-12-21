@@ -56,3 +56,17 @@ Supporting cross-browser UI evidence lives in [E2E Automation](https://github.co
 1. Add a read-only current-CI evidence summary that resolves exact run SHA, job conclusions and artifacts without changing child project environments.
 2. Derive or cross-check documented test counts against test collection/report output, where this can be done without running every child suite in one environment.
 3. Deepen FinTech/DWH negative paths and keep each flagship lab independently reproducible from its README.
+
+
+## FinTech service packaging follow-up — 21 December 2026
+
+A focused follow-up converted the existing payment/ledger lab into a service demonstration without changing the boundary of the existing sandbox.
+
+- Added a deterministic synthetic fixture with four webhook deliveries and three unique events. The repeated event is suppressed; a simulated HTTP 503 is recovered on retry with HTTP 201; a provider-to-ledger variance is detected for one payment.
+- Added a report generator that emits JSON and client-readable Markdown, plus five tests for duplicate replay, retry recovery, reconciliation, conflicting replay and report limitations.
+- Added report generation and artifact publication to the FinTech quality job.
+- Published a separate service offer with fixed pilot scope, target turnaround, client-authorisation requirements and exclusions: https://blvxx.github.io/portfolio/integration-qa.html.
+- Current-main revision: `8673bec684444a67840a37d5f046b1b64029c84f`. [FinTech workflow run #50749916775](https://github.com/blvxx/qa-engineering-labs/actions/runs/50749916775) passed all three jobs. Its JUnit artifact records 23 API tests, 0 failures and 0 errors; 2 browser E2E tests and the Compose smoke/recovery job also passed. The run uploaded the `fintech-webhook-reconciliation-demo` report artifact.
+- The generated example report intentionally ends with `ATTENTION_REQUIRED`: provider settlement 278.00 RUB versus ledger 277.00 RUB, difference 1.00 RUB. This is a deliberately inserted synthetic finding, not an observed defect.
+
+**Remaining commercial risk:** the runner simulates webhook delivery and sync outcomes locally. It does not connect to a real PSP, client endpoint or production ledger. No paid client pilot has been completed or validated at this point. The next acceptance gate is a real, written-authorisation sandbox pilot and an evidence-backed market response.
