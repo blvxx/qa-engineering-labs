@@ -29,6 +29,20 @@ Generated report folders are ignored by Git. This is a public demonstration repo
 
 **Service boundary:** this scenario is an offline simulation with synthetic data. It does not call Stripe, Adyen, a bank, a real webhook endpoint or a customer system. The proposed paid pilot is limited to one client-authorised sandbox integration and a written, agreed test scope. See the [service terms and limitations](https://blvxx.github.io/portfolio/integration-qa.html#pilot).
 
+## Provider-to-ledger CSV reconciliation
+
+The lab also includes a read-only utility for comparing a provider settlement export with an internal ledger export. It is designed for local analysis of synthetic or already pseudonymised CSV files.
+
+Run it from the fintech-qa-platform directory:
+
+    python scripts/reconcile_exports.py --provider-csv samples/provider-settlement.csv --ledger-csv samples/ledger-postings.csv --output-dir reports/export-reconciliation
+    pytest tests/test_reconcile_exports.py -q
+
+Required CSV columns: payment_id, amount_minor, currency. The report detects missing provider/ledger records, duplicate identifiers, amount mismatches and currency mismatches. Totals are grouped by currency; different currencies are never added into one misleading grand total. Raw payment identifiers are replaced with report references such as PAY-0001; findings point to source row numbers.
+
+The tool reads source files only. It does not connect to a provider, bank, database or API and does not modify the exports. The sample files are synthetic and intentionally contain a discrepancy. For a real client, use a private local workspace, export only the agreed fields, pseudonymise identifiers first, and confirm whether one row per payment is a valid matching rule for that client's accounting model. Do not commit client files or generated reports to this public repository.
+
+
 ## Architecture
 
 - Payment Service accepts payment requests, validates business rules and coordinates ledger posting.
