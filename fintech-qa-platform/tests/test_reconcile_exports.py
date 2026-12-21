@@ -5,6 +5,7 @@ import pytest
 from scripts.reconcile_exports import (
     read_export,
     reconcile_exports,
+    render_html,
     render_markdown,
     write_report,
 )
@@ -151,9 +152,28 @@ def test_write_report_creates_json_and_markdown_without_raw_payment_ids(tmp_path
         data_classification="sanitized",
     )
 
-    json_path, markdown_path = write_report(report, tmp_path / "out")
+    json_path, markdown_path, html_path = write_report(report, tmp_path / "out")
     assert json_path.is_file()
     assert markdown_path.is_file()
+    assert html_path.is_file()
     assert "sanitized" in json_path.read_text(encoding="utf-8")
     assert "real-id-that-must-not-leak" not in json_path.read_text(encoding="utf-8")
     assert "PAY-0001" in markdown_path.read_text(encoding="utf-8")
+    html_report = html_path.read_text(encoding="utf-8")
+    assert "PAY-0001" in html_report
+    assert "real-id-that-must-not-leak" not in html_report
+    assert '<html lang="en">' in html_report
+
+
+def test_html_report_escapes_dynamic_finding_content():
+    report = reconcile_exports(
+        records([("p1", 1000, "RUB")]),
+        records([("p1", 900, "RUB")]),
+    )
+    report["findings"][0]["details"] = "<script>alert('x')</script>"
+
+    rendered = render_html(report)
+
+    assert "<script>" not in rendered
+    assert "&lt;script&gt;" in rendered
+    assert "ATTENTION_REQUIRED" in rendered
