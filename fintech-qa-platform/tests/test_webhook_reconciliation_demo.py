@@ -1,0 +1,63 @@
+import copy
+
+import pytest
+
+from scripts.webhook_reconciliation_demo import load_scenario, render_markdown, run_scenario
+
+
+def test_demo_suppresses_duplicate_webhook_without_replaying_sync():
+    report = run_scenario(load_scenario())
+
+    assert report["summary"]["deliveries_received"] == 4
+    assert report["summary"]["unique_events"] == 3
+    assert report["summary"]["duplicate_deliveries_suppressed"] == 1
+
+    duplicate = next(item for item in report["deliveries"] if item["disposition"] == "duplicate_suppressed")
+    assert duplicate["sync_attempts"] == []
+    assert duplicate["sync_result"] == "not_replayed"
+
+
+def test_demo_recovers_after_transient_sync_failure():
+    report = run_scenario(load_scenario())
+
+    recovered = next(item for item in report["deliveries"] if item["payment_id"] == "pay_demo_1002")
+    assert recovered["sync_attempts"] == [
+        {"attempt": 1, "http_status": 503},
+        {"attempt": 2, "http_status": 201},
+    ]
+    assert recovered["sync_result"] == "recovered"
+    assert report["summary"]["sync_errors_observed"] == 1
+    assert report["summary"]["sync_recoveries_after_retry"] == 1
+    assert report["summary"]["unrecovered_syncs"] == 0
+
+
+def test_demo_detects_provider_to_ledger_amount_difference():
+    report = run_scenario(load_scenario())
+
+    assert report["status"] == "ATTENTION_REQUIRED"
+    assert report["summary"]["provider_total_minor"] == 27800
+    assert report["summary"]["ledger_total_minor"] == 27700
+    assert report["summary"]["difference_minor"] == 100
+    assert report["summary"]["discrepancies_found"] == 1
+    assert report["findings"][0]["payment_id"] == "pay_demo_1003"
+    assert report["findings"][0]["difference_minor"] == 100
+
+
+def test_demo_rejects_conflicting_replay_of_same_event_id():
+    scenario = load_scenario()
+    conflicting = copy.deepcopy(scenario)
+    conflicting["deliveries"][1]["amount_minor"] = 12600
+
+    with pytest.raises(ValueError, match="Conflicting duplicate event_id"):
+        run_scenario(conflicting)
+
+
+def test_markdown_report_explains_finding_and_synthetic_scope():
+    report = run_scenario(load_scenario())
+    markdown = render_markdown(report)
+
+    assert "ATTENTION_REQUIRED" in markdown
+    assert "100 minor units" not in markdown
+    assert "1.00 RUB" in markdown
+    assert "Synthetic demonstration data" in markdown
+    assert "not a production audit or compliance certification" in markdown
