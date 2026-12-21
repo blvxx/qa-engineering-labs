@@ -2,7 +2,13 @@ import copy
 
 import pytest
 
-from scripts.webhook_reconciliation_demo import load_scenario, render_markdown, run_scenario
+from scripts.webhook_reconciliation_demo import (
+    MAX_SYNC_ATTEMPTS,
+    RETRYABLE_HTTP_STATUSES,
+    load_scenario,
+    render_markdown,
+    run_scenario,
+)
 
 
 def test_demo_suppresses_duplicate_webhook_without_replaying_sync():
@@ -30,6 +36,36 @@ def test_demo_recovers_after_transient_sync_failure():
     assert report["summary"]["sync_recoveries_after_retry"] == 1
     assert report["summary"]["unrecovered_syncs"] == 0
 
+
+
+@pytest.mark.parametrize(
+    ("statuses", "expected_statuses", "expected_result", "expected_recovered", "expected_unrecovered"),
+    [
+        ([400, 201], [400], "failed", 0, 1),
+        ([429, 503, 201, 201], [429, 503, 201], "recovered", 1, 0),
+        ([503, 503, 503, 201], [503, 503, 503], "failed", 0, 1),
+    ],
+)
+def test_demo_applies_bounded_retry_policy(
+    statuses,
+    expected_statuses,
+    expected_result,
+    expected_recovered,
+    expected_unrecovered,
+):
+    scenario = load_scenario()
+    delivery = next(item for item in scenario["deliveries"] if item["payment_id"] == "pay_demo_1002")
+    delivery["sync_statuses"] = statuses
+
+    report = run_scenario(scenario)
+    result = next(item for item in report["deliveries"] if item["payment_id"] == "pay_demo_1002")
+
+    assert [item["http_status"] for item in result["sync_attempts"]] == expected_statuses
+    assert result["sync_result"] == expected_result
+    assert report["summary"]["sync_recoveries_after_retry"] == expected_recovered
+    assert report["summary"]["unrecovered_syncs"] == expected_unrecovered
+    assert report["retry_policy"]["max_attempts"] == MAX_SYNC_ATTEMPTS == 3
+    assert report["retry_policy"]["retryable_http_statuses"] == sorted(RETRYABLE_HTTP_STATUSES)
 
 def test_demo_detects_provider_to_ledger_amount_difference():
     report = run_scenario(load_scenario())
@@ -73,4 +109,6 @@ def test_markdown_report_explains_finding_and_synthetic_scope():
     assert "100 minor units" not in markdown
     assert "1.00 RUB" in markdown
     assert "Synthetic demonstration data" in markdown
+    assert "Synthetic retry policy" in markdown
+    assert "408, 425, 429, 500, 502, 503, 504" in markdown
     assert "not a production audit or compliance certification" in markdown
