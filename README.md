@@ -75,11 +75,11 @@ The gates describe the evidence path from requirements and risk analysis to an e
 6. Investigate failures using requests, responses, browser traces, logs and device/build context.
 7. Verify fixes, run focused regression and communicate residual risk.
 
-## FinTech QA lab — paid-pilot service demonstration
+## FinTech QA lab — Payment Integration Assurance demonstration
 
 The [service page](https://blvxx.github.io/portfolio/integration-qa.html) offers a narrow, fixed-scope independent QA pilot for one client-authorised sandbox integration. The [webhook reconciliation scenario](./fintech-qa-platform/scenarios/webhook-reconciliation/) demonstrates duplicate-event suppression and retry recovery. The [CSV export reconciliation utility](./fintech-qa-platform/docs/export-reconciliation.md) compares pseudonymised provider and ledger exports, detects missing/duplicate records and amount/currency mismatches, and keeps totals separate by currency. Both demonstrations use synthetic data only and are not evidence of a real client or payment-provider integration.
 
-[FinTech CI run #50760458982](https://github.com/blvxx/qa-engineering-labs/actions/runs/50760458982) passed 38 pytest tests, 2 UI E2E tests, Compose smoke/recovery and all three CI jobs. It uploaded separate JSON/Markdown webhook and provider-to-ledger reconciliation evidence artifacts.
+[FinTech CI run #50760458982](https://github.com/blvxx/qa-engineering-labs/actions/runs/50760458982) passed 39 pytest tests, 2 UI E2E tests, Compose smoke/recovery and all three CI jobs. It uploaded separate JSON/Markdown webhook and provider-to-ledger reconciliation evidence artifacts.
 
 ## Business-oriented QA
 
