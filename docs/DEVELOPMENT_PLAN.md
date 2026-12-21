@@ -15,7 +15,8 @@
 
 ## P1 — deepen transactional and data quality coverage
 
-- [ ] FinTech: add failure-path tests for duplicate webhook, partial DB failure and ledger reconciliation.
+- [x] FinTech: add a deterministic synthetic webhook replay → HTTP 503 retry → provider/ledger reconciliation scenario, JSON/Markdown reporting and CI artifact publication. Current-main run #50749916775 passed all 23 API tests, 2 UI E2E tests and all 3 jobs.
+- [ ] FinTech: adapt the scenario to one real provider/receiver contract in a client-authorised sandbox; keep this separate from the offline synthetic runner.
 - [ ] Booking API: maintain authorization, idempotency and state-transition coverage.
 - [ ] Checkout: add boundary tests for price/promotion/stock consistency and keyboard accessibility.
 - [ ] DWH: cover late-arriving rows, duplicate batches, rejected-row quarantine and mart reconciliation.
@@ -45,3 +46,14 @@
 - Inventory validator: [run 50627474054](https://github.com/blvxx/qa-engineering-labs/actions/runs/50627474054) passed workflow/path ownership and evidence consistency checks.
 - DWH Data Quality: [run 50516137570](https://github.com/blvxx/qa-engineering-labs/actions/runs/50516137570) passed 14 deterministic + 1 PostgreSQL integration test on `febc7117`; DWH-owned files did not change in the workflow-only update to current main.
 - API/Booking/Checkout/FinTech jobs were triggered by changes to their owned workflow files. FinTech now also supports `workflow_dispatch`; all affected child workflows have bounded timeouts.
+
+
+## Fintech service packaging and market validation — 21 December 2026
+
+- [x] Publish the [Fintech Support & QA service page](https://blvxx.github.io/portfolio/integration-qa.html) with a €99 introductory paid-pilot scope, access requirements, delivery target, exclusions and safe-data boundaries.
+- [x] Publish the executable synthetic webhook → sync retry → ledger reconciliation demonstration and link it from the FinTech README/overview.
+- [x] Verify current-main FinTech CI: [run #50749916775](https://github.com/blvxx/qa-engineering-labs/actions/runs/50749916775), SHA `8673bec684444a67840a37d5f046b1b64029c84f`; 23 API tests, 2 UI E2E tests, Compose smoke/recovery and report artifact all succeeded.
+- [ ] Validate market demand with 15–20 individually selected integration agencies and SaaS companies. Do not mark the offer as commercially validated until at least one paid pilot is agreed and delivered.
+- [ ] After a pilot, record the authorised environment, agreed scope, measured result and client-approved permission to publish any anonymised case study.
+
+**Commercial validation boundary:** the synthetic demo proves the test/report workflow only. It does not show client adoption, revenue, demand, live PSP compatibility or production readiness.
