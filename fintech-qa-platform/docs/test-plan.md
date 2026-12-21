@@ -16,6 +16,7 @@ The system contains a Payment Service, a Ledger Service, PostgreSQL persistence,
 4. Reusing an idempotency key with a conflicting payload is rejected.
 5. Invalid payment data does not mutate the ledger.
 6. Dependency failures are surfaced and diagnosable through service behavior and telemetry.
+7. A delayed event with an older sequence cannot roll back a newer accepted payment state or trigger another downstream sync.
 
 ## 3. Test layers and evidence
 
@@ -35,6 +36,8 @@ The system contains a Payment Service, a Ledger Service, PostgreSQL persistence,
 | Same source and destination account | Reject request | Unit / API |
 | Duplicate request with same idempotency key | Do not post a second transfer | Unit / API, integration |
 | Same key with changed payload | Return conflict | Unit / API |
+| Delayed payment-state event | Ignore an event whose sequence is not newer than the current payment state | Synthetic webhook scenario |
+| Newer event with regressive state | Reject rather than move to an earlier state in the configured linear order | Synthetic webhook scenario |
 | Ledger unavailable | Surface a dependency failure and preserve diagnosable state | Integration, local fault drill |
 | Payment succeeds | UI shows success and account balance reflects the ledger result | Browser E2E |
 | Database unavailable at readiness check | Readiness reports unavailable | API / integration |

@@ -82,11 +82,27 @@ def run_scenario(scenario: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("deliveries must be a non-empty array.")
 
     currency = currency.upper()
-    seen_events: dict[str, tuple[str, int, str]] = {}
+    state_order = scenario.get("payment_state_order")
+    if (
+        not isinstance(state_order, list)
+        or not state_order
+        or any(not isinstance(state, str) or not state.strip() for state in state_order)
+    ):
+        raise ValueError("payment_state_order must be a non-empty array of state names.")
+
+    state_order = [state.strip().lower() for state in state_order]
+    if len(set(state_order)) != len(state_order):
+        raise ValueError("payment_state_order must not contain duplicate states.")
+    state_ranks = {state: rank for rank, state in enumerate(state_order)}
+
+    seen_events: dict[str, tuple[str, int, str, int, str]] = {}
+    payment_states: dict[str, dict[str, Any]] = {}
     delivery_results: list[dict[str, Any]] = []
     sync_errors = 0
     recovered_after_retry = 0
     unrecovered_syncs = 0
+    state_events_applied = 0
+    stale_out_of_order_events_ignored = 0
 
     for delivery in deliveries:
         if not isinstance(delivery, dict):
@@ -95,7 +111,12 @@ def run_scenario(scenario: dict[str, Any]) -> dict[str, Any]:
         payment_id = delivery.get("payment_id")
         event_currency = delivery.get("currency", currency)
         delivery_no = delivery.get("delivery_no")
-        amount_minor = _validate_amount(delivery.get("amount_minor"), f"delivery {delivery_no}.amount_minor")
+        amount_minor = _validate_amount(
+            delivery.get("amount_minor"),
+            f"delivery {delivery_no}.amount_minor",
+        )
+        event_sequence = delivery.get("event_sequence")
+        payment_state = delivery.get("payment_state")
 
         if not isinstance(event_id, str) or not event_id.strip():
             raise ValueError(f"Delivery {delivery_no} requires event_id.")
@@ -103,7 +124,18 @@ def run_scenario(scenario: dict[str, Any]) -> dict[str, Any]:
             raise ValueError(f"Delivery {delivery_no} requires payment_id.")
         if not isinstance(event_currency, str) or event_currency.upper() != currency:
             raise ValueError(f"Delivery {delivery_no} uses an unexpected currency.")
-        fingerprint = (payment_id, amount_minor, currency)
+        if (
+            isinstance(event_sequence, bool)
+            or not isinstance(event_sequence, int)
+            or event_sequence < 1
+        ):
+            raise ValueError(f"Delivery {delivery_no} requires a positive integer event_sequence.")
+        if not isinstance(payment_state, str) or payment_state.strip().lower() not in state_ranks:
+            raise ValueError(
+                f"Delivery {delivery_no} has a payment_state outside payment_state_order."
+            )
+        payment_state = payment_state.strip().lower()
+        fingerprint = (payment_id, amount_minor, currency, event_sequence, payment_state)
 
         if event_id in seen_events:
             if seen_events[event_id] != fingerprint:
@@ -115,7 +147,10 @@ def run_scenario(scenario: dict[str, Any]) -> dict[str, Any]:
                     "delivery_no": delivery_no,
                     "event_id": event_id,
                     "payment_id": payment_id,
+                    "event_sequence": event_sequence,
+                    "payment_state": payment_state,
                     "disposition": "duplicate_suppressed",
+                    "state_disposition": "duplicate_suppressed",
                     "sync_attempts": [],
                     "sync_result": "not_replayed",
                 }
@@ -123,6 +158,42 @@ def run_scenario(scenario: dict[str, Any]) -> dict[str, Any]:
             continue
 
         seen_events[event_id] = fingerprint
+        current_state = payment_states.get(payment_id)
+        if current_state and event_sequence <= current_state["event_sequence"]:
+            stale_out_of_order_events_ignored += 1
+            delivery_results.append(
+                {
+                    "delivery_no": delivery_no,
+                    "event_id": event_id,
+                    "payment_id": payment_id,
+                    "event_sequence": event_sequence,
+                    "payment_state": payment_state,
+                    "disposition": "stale_out_of_order",
+                    "state_disposition": "stale_sequence_ignored",
+                    "current_event_sequence": current_state["event_sequence"],
+                    "current_payment_state": current_state["payment_state"],
+                    "sync_attempts": [],
+                    "sync_result": "not_attempted",
+                }
+            )
+            continue
+
+        if (
+            current_state
+            and state_ranks[payment_state] < state_ranks[current_state["payment_state"]]
+        ):
+            raise ValueError(
+                f"Payment state regression for {payment_id}: "
+                f"{current_state['payment_state']} -> {payment_state} "
+                f"at newer event_sequence {event_sequence}."
+            )
+
+        payment_states[payment_id] = {
+            "event_sequence": event_sequence,
+            "payment_state": payment_state,
+        }
+        state_events_applied += 1
+
         statuses = delivery.get("sync_statuses")
         if not isinstance(statuses, list) or not statuses:
             raise ValueError(f"First delivery of event {event_id} requires at least one sync status.")
@@ -156,7 +227,10 @@ def run_scenario(scenario: dict[str, Any]) -> dict[str, Any]:
                 "delivery_no": delivery_no,
                 "event_id": event_id,
                 "payment_id": payment_id,
+                "event_sequence": event_sequence,
+                "payment_state": payment_state,
                 "disposition": "accepted",
+                "state_disposition": "applied",
                 "sync_attempts": attempts,
                 "sync_result": "recovered" if sync_succeeded and len(attempts) > 1 else (
                     "posted" if sync_succeeded else "failed"
@@ -228,6 +302,9 @@ def run_scenario(scenario: dict[str, Any]) -> dict[str, Any]:
         "sync_errors_observed": sync_errors,
         "sync_recoveries_after_retry": recovered_after_retry,
         "unrecovered_syncs": unrecovered_syncs,
+        "state_events_applied": state_events_applied,
+        "stale_out_of_order_events_ignored": stale_out_of_order_events_ignored,
+        "payment_state_count": len(payment_states),
         "reconciliation_items": len(reconciliation),
         "discrepancies_found": len(findings),
         "provider_total_minor": provider_total,
@@ -240,6 +317,15 @@ def run_scenario(scenario: dict[str, Any]) -> dict[str, Any]:
         "title": scenario.get("title", scenario_id),
         "currency": currency,
         "data_classification": "synthetic",
+        "payment_state_order": state_order,
+        "payment_states": [
+            {
+                "payment_id": payment_id,
+                "event_sequence": state["event_sequence"],
+                "payment_state": state["payment_state"],
+            }
+            for payment_id, state in sorted(payment_states.items())
+        ],
         "retry_policy": {
             "max_attempts": MAX_SYNC_ATTEMPTS,
             "retryable_http_statuses": sorted(RETRYABLE_HTTP_STATUSES),
@@ -254,6 +340,8 @@ def run_scenario(scenario: dict[str, Any]) -> dict[str, Any]:
         "limitations": [
             "All accounts, events, amounts and records are synthetic.",
             "The script simulates delivery and sync outcomes; it does not call a payment provider or write to a real ledger.",
+            "Payment status progression is a synthetic linear sequence; provider-specific branching and terminal-state rules are not simulated.",
+            "An event with a sequence not newer than the current payment state is ignored; a newer sequence that regresses the configured state order is rejected.",
             "Retry classification is illustrative; real backoff delays, Retry-After headers, network exceptions and provider-specific rules are not simulated.",
             "This report is an example of test evidence, not a production audit or compliance certification.",
         ],
@@ -276,6 +364,9 @@ def render_markdown(report: dict[str, Any]) -> str:
         f"- Webhook deliveries received: **{summary['deliveries_received']}**",
         f"- Unique events processed: **{summary['unique_events']}**",
         f"- Duplicate deliveries safely suppressed: **{summary['duplicate_deliveries_suppressed']}**",
+        f"- Payment state events applied: **{summary['state_events_applied']}**",
+        f"- Out-of-order stale state events ignored: **{summary['stale_out_of_order_events_ignored']}**",
+        f"- Payments with a final state: **{summary['payment_state_count']}**",
         f"- Transient sync errors observed: **{summary['sync_errors_observed']}**",
         f"- Syncs recovered after retry: **{summary['sync_recoveries_after_retry']}**",
         f"- Unrecovered syncs: **{summary['unrecovered_syncs']}**",
@@ -290,16 +381,40 @@ def render_markdown(report: dict[str, Any]) -> str:
         f"- Retryable HTTP statuses: **{', '.join(str(code) for code in report['retry_policy']['retryable_http_statuses'])}**",
         "- A non-retryable status stops further attempts; real delays and provider-specific rules are not simulated.",
         "",
-        "## Delivery and synchronisation evidence",
+        "## Payment state ordering",
         "",
-        "| Delivery | Event | Payment | Outcome | Attempts |",
-        "|---:|---|---|---|---|",
+        f"- Configured state order: **{' → '.join(report['payment_state_order'])}**",
+        "- Older or repeated sequence numbers are ignored before downstream sync.",
+        "- A newer sequence that moves to an earlier configured state is rejected.",
+        "",
+        "| Payment | Last accepted sequence | Final state |",
+        "|---|---:|---|",
     ]
+    for item in report["payment_states"]:
+        lines.append(
+            f"| `{item['payment_id']}` | {item['event_sequence']} | `{item['payment_state']}` |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "## Delivery and synchronisation evidence",
+            "",
+            "| Delivery | Event | Payment | State event | Outcome | Attempts |",
+            "|---:|---|---|---|---|---|",
+        ]
+    )
     for item in report["deliveries"]:
-        attempts = ", ".join(str(entry["http_status"]) for entry in item["sync_attempts"]) or "not replayed"
+        attempts = ", ".join(str(entry["http_status"]) for entry in item["sync_attempts"])
+        if not attempts:
+            attempts = "not attempted" if item["sync_result"] == "not_attempted" else "not replayed"
+        state_event = (
+            f"#{item['event_sequence']} `{item['payment_state']}` "
+            f"({item['state_disposition']})"
+        )
         lines.append(
             f"| {item['delivery_no']} | `{item['event_id']}` | `{item['payment_id']}` | "
-            f"{item['disposition']} / {item['sync_result']} | {attempts} |"
+            f"{state_event} | {item['disposition']} / {item['sync_result']} | {attempts} |"
         )
 
     lines.extend(

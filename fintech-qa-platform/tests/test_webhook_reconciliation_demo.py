@@ -14,13 +14,69 @@ from scripts.webhook_reconciliation_demo import (
 def test_demo_suppresses_duplicate_webhook_without_replaying_sync():
     report = run_scenario(load_scenario())
 
-    assert report["summary"]["deliveries_received"] == 4
-    assert report["summary"]["unique_events"] == 3
+    assert report["summary"]["deliveries_received"] == 6
+    assert report["summary"]["unique_events"] == 5
     assert report["summary"]["duplicate_deliveries_suppressed"] == 1
+    assert report["summary"]["state_events_applied"] == 4
+    assert report["summary"]["stale_out_of_order_events_ignored"] == 1
+    assert report["summary"]["payment_state_count"] == 3
 
     duplicate = next(item for item in report["deliveries"] if item["disposition"] == "duplicate_suppressed")
     assert duplicate["sync_attempts"] == []
     assert duplicate["sync_result"] == "not_replayed"
+
+
+
+def test_demo_ignores_out_of_order_state_event_without_syncing_it():
+    report = run_scenario(load_scenario())
+    delayed = next(item for item in report["deliveries"] if item["delivery_no"] == 4)
+    final_state = next(item for item in report["payment_states"] if item["payment_id"] == "pay_demo_1001")
+
+    assert delayed["disposition"] == "stale_out_of_order"
+    assert delayed["state_disposition"] == "stale_sequence_ignored"
+    assert delayed["sync_attempts"] == []
+    assert delayed["sync_result"] == "not_attempted"
+    assert delayed["current_event_sequence"] == 3
+    assert delayed["current_payment_state"] == "captured"
+    assert final_state == {
+        "payment_id": "pay_demo_1001",
+        "event_sequence": 3,
+        "payment_state": "captured",
+    }
+
+
+def test_demo_rejects_newer_event_sequence_that_regresses_payment_state():
+    scenario = load_scenario()
+    delayed = next(item for item in scenario["deliveries"] if item["delivery_no"] == 4)
+    delayed["event_sequence"] = 4
+
+    with pytest.raises(ValueError, match="Payment state regression"):
+        run_scenario(scenario)
+
+
+def test_demo_rejects_duplicate_event_id_with_changed_state():
+    scenario = load_scenario()
+    duplicate = scenario["deliveries"][1]
+    duplicate["payment_state"] = "captured"
+
+    with pytest.raises(ValueError, match="Conflicting duplicate event_id"):
+        run_scenario(scenario)
+
+
+@pytest.mark.parametrize(
+    ("field", "value", "message"),
+    [
+        ("event_sequence", 0, "positive integer event_sequence"),
+        ("event_sequence", True, "positive integer event_sequence"),
+        ("payment_state", "refunded", "outside payment_state_order"),
+    ],
+)
+def test_demo_validates_event_sequence_and_payment_state(field, value, message):
+    scenario = load_scenario()
+    scenario["deliveries"][0][field] = value
+
+    with pytest.raises(ValueError, match=message):
+        run_scenario(scenario)
 
 
 def test_demo_recovers_after_transient_sync_failure():
@@ -111,4 +167,7 @@ def test_markdown_report_explains_finding_and_synthetic_scope():
     assert "Synthetic demonstration data" in markdown
     assert "Synthetic retry policy" in markdown
     assert "408, 425, 429, 500, 502, 503, 504" in markdown
+    assert "Payment state ordering" in markdown
+    assert "Out-of-order stale state events ignored: **1**" in markdown
+    assert "`captured`" in markdown
     assert "not a production audit or compliance certification" in markdown
