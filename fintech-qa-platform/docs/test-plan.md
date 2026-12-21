@@ -17,6 +17,7 @@ The system contains a Payment Service, a Ledger Service, PostgreSQL persistence,
 5. Invalid payment data does not mutate the ledger.
 6. Dependency failures are surfaced and diagnosable through service behavior and telemetry.
 7. A delayed event with an older sequence cannot roll back a newer accepted payment state or trigger another downstream sync.
+8. The generic timestamped HMAC-SHA256 helper rejects altered payloads, wrong secrets and signatures outside the configured timestamp window.
 
 ## 3. Test layers and evidence
 
@@ -42,8 +43,11 @@ The system contains a Payment Service, a Ledger Service, PostgreSQL persistence,
 | Payment succeeds | UI shows success and account balance reflects the ledger result | Browser E2E |
 | Database unavailable at readiness check | Readiness reports unavailable | API / integration |
 | Browser validation error | Invalid value is blocked and feedback is visible | Browser E2E |
+| Forged or stale webhook signature | Reject altered payloads, wrong secrets and out-of-window timestamps | Generic HMAC helper unit tests; provider adapter remains unverified |
 
 This matrix maps important risks to the current intended checks. It is not a claim that every possible permutation or failure mode has been exhaustively tested. Use the test code and latest CI run to confirm the exact current execution results.
+
+The repository also contains a generic timestamped HMAC-SHA256 helper in `scripts/webhook_signature.py`. It verifies the raw request body before JSON parsing and applies a timestamp tolerance. It is an isolated example, not wired into the synthetic event runner and not a provider-specific integration.
 
 ## 5. Test data, isolation and safety
 
