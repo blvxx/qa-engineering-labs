@@ -14,7 +14,7 @@ It identifies:
 - currency-code differences;
 - aggregate totals by currency, without combining unlike currencies.
 
-The utility is read-only. It does not connect to a provider, bank, database or API, and it does not change the source CSV files.
+The utility writes JSON, Markdown and self-contained HTML reports. The HTML file opens locally in a browser, has no external assets or network calls, and can be printed or saved as PDF by the recipient. It does not connect to a provider, bank, database or API, and it does not change the source CSV files.
 
 ## Input format
 
