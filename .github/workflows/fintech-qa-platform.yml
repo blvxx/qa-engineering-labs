@@ -38,6 +38,20 @@ jobs:
           pytest tests --junitxml=reports/junit.xml
       - name: Generate synthetic webhook-to-ledger report
         run: python scripts/webhook_reconciliation_demo.py --output-dir reports/webhook-reconciliation-demo
+      - name: Generate synthetic CSV export reconciliation report
+        run: |
+          python scripts/reconcile_exports.py \
+            --provider-csv samples/provider-settlement.csv \
+            --ledger-csv samples/ledger-postings.csv \
+            --output-dir reports/export-reconciliation \
+            --data-classification synthetic
+      - name: Upload CSV reconciliation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fintech-export-reconciliation-demo
+          path: fintech-qa-platform/reports/export-reconciliation/
+          if-no-files-found: ignore
       - name: Upload webhook reconciliation evidence
         if: always()
         uses: actions/upload-artifact@v4
