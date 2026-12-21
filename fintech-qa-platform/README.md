@@ -6,7 +6,7 @@ An end-to-end QA engineering portfolio project for a fictional payment product. 
 
 Demo environment only. No real money, banks, customer records or production systems are involved.
 
-**Project overview:** [Open the technical overview](overview.html) · [Source code](https://github.com/blvxx/qa-engineering-labs/tree/main/fintech-qa-platform) · [blvxx Payment Integration Assurance service offer](https://blvxx.github.io/portfolio/integration-qa.html) · [CSV reconciliation format and safety](docs/export-reconciliation.md)
+**Project overview:** [Open the technical overview](overview.html) · [Source code](https://github.com/blvxx/qa-engineering-labs/tree/main/fintech-qa-platform) · [blvxx Payment Integration Assurance service offer](https://blvxx.github.io/portfolio/integration-qa.html) · [Data handling boundaries](https://blvxx.github.io/portfolio/security-data-handling.html) · [CSV reconciliation format and safety](docs/export-reconciliation.md)
 
 ## Paid-pilot service demonstration
 
