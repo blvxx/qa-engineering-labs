@@ -1,6 +1,6 @@
 # FinTech QA Platform — Automated Scenario Catalogue
 
-**Catalogue version:** 0.3  
+**Catalogue version:** 0.4  
 **Last reviewed:** 2026-12-21  
 **Scope:** fictional payment platform and local-only integration demonstration. All test identities, transactions and payloads are synthetic.  
 **Source of truth:** executable tests and the CI workflow linked in each row.
@@ -54,6 +54,7 @@ These cases run against the offline fixture in `scenarios/webhook-reconciliation
 | WEB-009 | Newer sequence with regressive state | After sequence 3 `captured`, deliver sequence 4 `authorized`. | The scenario is rejected rather than rolling the payment back to an earlier state. | `tests/test_webhook_reconciliation_demo.py::test_demo_rejects_newer_event_sequence_that_regresses_payment_state` |
 | WEB-010 | Duplicate ID with changed state | Deliver the same event ID again but change its payment state. | Conflicting duplicate is rejected; state changes cannot bypass event fingerprinting. | `tests/test_webhook_reconciliation_demo.py::test_demo_rejects_duplicate_event_id_with_changed_state` |
 | WEB-011 | Event ordering input validation | Try a non-positive/boolean sequence or a state outside the configured order. | Invalid event metadata is rejected. | `tests/test_webhook_reconciliation_demo.py::test_demo_validates_event_sequence_and_payment_state` (3 parameter cases) |
+| WEB-012 | Generic timestamped HMAC-SHA256 signature helper | Sign raw payload bytes with a synthetic secret and timestamp; verify valid, altered, wrong-key, malformed and stale/future cases. | Valid signatures inside the tolerance window pass; altered payloads, wrong secrets, malformed digests and out-of-window timestamps fail. | `tests/test_webhook_signature.py` (unit tests; helper is not wired into the scenario runner) |
 
 ## 4. Provider-to-Ledger CSV reconciliation
 
@@ -96,7 +97,7 @@ The utility is read-only. Source payment IDs are replaced in reports by referenc
 
 The following are deliberately **not marked as covered**. They require a documented provider contract and dedicated fixtures/tests before they can be advertised as supported capabilities.
 
-- **Webhook authenticity:** signature/HMAC verification, secret rotation, timestamp tolerance and replay-window policy are not implemented in the offline webhook simulator.
+- **Webhook authenticity:** a generic timestamped HMAC-SHA256 helper is implemented and unit-tested in `scripts/webhook_signature.py`, but it is not wired into the offline simulator. Provider-specific header parsing/canonicalisation, secret rotation, multi-key overlap and durable replay storage remain uncovered.
 - **Provider-specific event ordering and payment state transitions:** the offline demo now covers one synthetic linear state order with monotonic sequence numbers and stale-event suppression. It does not cover provider-specific branching/terminal states, cancellation/refund paths, sequence gaps with resynchronisation, or event recovery after downstream failure.
 - **Provider lifecycle:** authorize, capture, partial capture, void/cancel, refund and chargeback are not represented as a provider-specific lifecycle suite.
 - **Retry policy boundaries:** the synthetic runner classifies 429 and selected 5xx statuses as retryable, stops on other non-2xx statuses and caps attempts at three. Actual `Retry-After` handling, backoff timing, transport exceptions, dead-letter handling and provider-specific overrides are not simulated.
