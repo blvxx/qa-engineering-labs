@@ -1,6 +1,6 @@
 # QA Engineering Labs — API, E2E & Data Quality Testing
 
-> **Engineering context:** this repository is the QA and data-quality branch of the [blvxx Independent Engineering lab](https://blvxx.github.io/portfolio/). It contains runnable test projects, automation code, test strategies, reports and CI workflows. See the [QA Engineering case study](https://blvxx.github.io/portfolio/case-studies.html#qa) for the architecture and evidence map. The FinTech lab is also packaged as a [fixed-scope Fintech Support & QA pilot](https://blvxx.github.io/portfolio/integration-qa.html).
+> **Engineering context:** this repository is the QA and data-quality branch of the [blvxx Independent Engineering lab](https://blvxx.github.io/portfolio/). It contains runnable test projects, automation code, test strategies, reports and CI workflows. See the [QA Engineering case study](https://blvxx.github.io/portfolio/case-studies.html#qa) for the architecture and evidence map. The FinTech lab is also packaged as a [fixed-scope blvxx Payment Integration Assurance pilot](https://blvxx.github.io/portfolio/integration-qa.html).
 
 
 **Web/API Testing · Python Automation · Integration & Data Quality**
@@ -75,7 +75,7 @@ The gates describe the evidence path from requirements and risk analysis to an e
 6. Investigate failures using requests, responses, browser traces, logs and device/build context.
 7. Verify fixes, run focused regression and communicate residual risk.
 
-## FinTech Support & QA — paid-pilot demonstration
+## FinTech QA lab — paid-pilot service demonstration
 
 The [service page](https://blvxx.github.io/portfolio/integration-qa.html) offers a narrow, fixed-scope independent QA pilot for one client-authorised sandbox integration. The [webhook reconciliation scenario](./fintech-qa-platform/scenarios/webhook-reconciliation/) demonstrates duplicate-event suppression and retry recovery. The [CSV export reconciliation utility](./fintech-qa-platform/docs/export-reconciliation.md) compares pseudonymised provider and ledger exports, detects missing/duplicate records and amount/currency mismatches, and keeps totals separate by currency. Both demonstrations use synthetic data only and are not evidence of a real client or payment-provider integration.
 
