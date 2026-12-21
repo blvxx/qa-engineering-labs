@@ -11,6 +11,8 @@ from typing import Any
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SCENARIO = PROJECT_ROOT / "scenarios" / "webhook-reconciliation" / "scenario.json"
 DEFAULT_OUTPUT = PROJECT_ROOT / "reports" / "webhook-reconciliation-demo"
+RETRYABLE_HTTP_STATUSES = frozenset({408, 425, 429, 500, 502, 503, 504})
+MAX_SYNC_ATTEMPTS = 3
 
 
 def load_scenario(path: Path = DEFAULT_SCENARIO) -> dict[str, Any]:
@@ -125,16 +127,24 @@ def run_scenario(scenario: dict[str, Any]) -> dict[str, Any]:
         if not isinstance(statuses, list) or not statuses:
             raise ValueError(f"First delivery of event {event_id} requires at least one sync status.")
 
+        for status_code in statuses:
+            if (
+                isinstance(status_code, bool)
+                or not isinstance(status_code, int)
+                or not 100 <= status_code <= 599
+            ):
+                raise ValueError(f"Invalid HTTP status in sync_statuses for event {event_id}.")
+
         attempts: list[dict[str, int]] = []
         sync_succeeded = False
-        for attempt_no, status_code in enumerate(statuses, start=1):
-            if isinstance(status_code, bool) or not isinstance(status_code, int) or not 100 <= status_code <= 599:
-                raise ValueError(f"Invalid HTTP status in sync_statuses for event {event_id}.")
+        for attempt_no, status_code in enumerate(statuses[:MAX_SYNC_ATTEMPTS], start=1):
             attempts.append({"attempt": attempt_no, "http_status": status_code})
             if 200 <= status_code < 300:
                 sync_succeeded = True
                 break
             sync_errors += 1
+            if status_code not in RETRYABLE_HTTP_STATUSES:
+                break
 
         if sync_succeeded and len(attempts) > 1:
             recovered_after_retry += 1
@@ -230,6 +240,11 @@ def run_scenario(scenario: dict[str, Any]) -> dict[str, Any]:
         "title": scenario.get("title", scenario_id),
         "currency": currency,
         "data_classification": "synthetic",
+        "retry_policy": {
+            "max_attempts": MAX_SYNC_ATTEMPTS,
+            "retryable_http_statuses": sorted(RETRYABLE_HTTP_STATUSES),
+            "note": "Illustrative generic policy; provider-specific retry rules must be verified separately.",
+        },
         "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "status": "ATTENTION_REQUIRED" if findings or unrecovered_syncs else "PASS",
         "summary": summary,
@@ -239,6 +254,7 @@ def run_scenario(scenario: dict[str, Any]) -> dict[str, Any]:
         "limitations": [
             "All accounts, events, amounts and records are synthetic.",
             "The script simulates delivery and sync outcomes; it does not call a payment provider or write to a real ledger.",
+            "Retry classification is illustrative; real backoff delays, Retry-After headers, network exceptions and provider-specific rules are not simulated.",
             "This report is an example of test evidence, not a production audit or compliance certification.",
         ],
     }
@@ -267,6 +283,12 @@ def render_markdown(report: dict[str, Any]) -> str:
         f"- Provider settlement total: **{_format_money(summary['provider_total_minor'], currency)}**",
         f"- Ledger total: **{_format_money(summary['ledger_total_minor'], currency)}**",
         f"- Provider minus ledger: **{_format_money(summary['difference_minor'], currency)}**",
+        "",
+        "## Synthetic retry policy",
+        "",
+        f"- Maximum sync attempts: **{report['retry_policy']['max_attempts']}**",
+        f"- Retryable HTTP statuses: **{', '.join(str(code) for code in report['retry_policy']['retryable_http_statuses'])}**",
+        "- A non-retryable status stops further attempts; real delays and provider-specific rules are not simulated.",
         "",
         "## Delivery and synchronisation evidence",
         "",
