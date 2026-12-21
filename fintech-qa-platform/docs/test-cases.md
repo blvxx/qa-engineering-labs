@@ -1,6 +1,6 @@
 # FinTech QA Platform — Automated Scenario Catalogue
 
-**Catalogue version:** 0.4  
+**Catalogue version:** 0.5  
 **Last reviewed:** 2026-12-21  
 **Scope:** fictional payment platform and local-only integration demonstration. All test identities, transactions and payloads are synthetic.  
 **Source of truth:** executable tests and the CI workflow linked in each row.
@@ -126,4 +126,4 @@ python scripts/incident_drill.py --execute-local-drill --timeout-seconds 90
 docker compose down -v
 ```
 
-The CI workflow runs the quality tests, webhook and CSV synthetic report generation, Docker Compose smoke/recovery checks, and browser E2E checks. The latest verified run after the catalogue, bounded-retry and out-of-order state-event updates was [FinTech QA workflow #50806163206](https://github.com/blvxx/qa-engineering-labs/actions/runs/50806163206), which completed successfully: all 48 pytest tests passed, and the Compose smoke/recovery and two browser E2E jobs succeeded. Check the linked run and its individual jobs before using this as current evidence; a past green run does not validate later changes or a client environment.
+The CI workflow runs the quality tests, webhook and CSV synthetic report generation, Docker Compose smoke/recovery checks, and browser E2E checks. The latest verified run after the catalogue, bounded-retry, out-of-order state-event and HMAC helper updates was [FinTech QA workflow #50807573634](https://github.com/blvxx/qa-engineering-labs/actions/runs/50807573634), which completed successfully: all 65 pytest tests passed, and the Compose smoke/recovery and two browser E2E jobs succeeded. Check the linked run and its individual jobs before using this as current evidence; a past green run does not validate later changes or a client environment.
